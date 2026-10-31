@@ -25,10 +25,27 @@ export function telefono(valor) {
   return ''
 }
 
-export function dni(valor) {
-  const digitos = soloDigitos(valor)
-  if (!digitos) return 'Ingresa tu DNI.'
-  if (digitos.length !== 8) return 'El DNI debe tener 8 dígitos.'
+// Documentos de identidad aceptados en el registro.
+export const TIPOS_DOCUMENTO = {
+  DNI: { etiqueta: 'DNI', ayuda: '8 dígitos', largo: 8 },
+  CE: { etiqueta: 'Carnet de extranjería', ayuda: '9 dígitos', largo: 9 },
+  PASAPORTE: { etiqueta: 'Pasaporte', ayuda: 'De 6 a 12 letras o números', largo: 12 },
+}
+
+export const etiquetaDocumento = (tipo) => (TIPOS_DOCUMENTO[tipo] ?? TIPOS_DOCUMENTO.DNI).etiqueta
+
+// Deja solo los caracteres válidos para el tipo de documento (dígitos, o letras y dígitos en pasaporte).
+export function limpiarDocumento(valor, tipo) {
+  const limpio = tipo === 'PASAPORTE' ? valor.toUpperCase().replace(/[^A-Z0-9]/g, '') : soloDigitos(valor)
+  return limpio.slice(0, (TIPOS_DOCUMENTO[tipo] ?? TIPOS_DOCUMENTO.DNI).largo)
+}
+
+export function documento(valor, tipo) {
+  const limpio = limpiarDocumento(valor, tipo)
+  if (!limpio) return `Ingresa tu número de ${tipo === 'DNI' ? 'DNI' : etiquetaDocumento(tipo).toLowerCase()}.`
+  if (tipo === 'DNI' && limpio.length !== 8) return 'El DNI debe tener 8 dígitos.'
+  if (tipo === 'CE' && limpio.length !== 9) return 'El carnet de extranjería debe tener 9 dígitos.'
+  if (tipo === 'PASAPORTE' && limpio.length < 6) return 'El pasaporte debe tener entre 6 y 12 letras o números.'
   return ''
 }
 

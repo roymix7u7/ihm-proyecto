@@ -1,6 +1,6 @@
+import { Clock } from 'lucide-react'
 import iconoCheck from '../../../assets/icons/check-leyenda.svg'
 import iconoCirculo from '../../../assets/icons/circulo.svg'
-import iconoReloj from '../../../assets/icons/reloj.svg'
 import iconoSlash from '../../../assets/icons/slash.svg'
 import Eyebrow from '../../../compartido/ui/Eyebrow.jsx'
 
@@ -12,16 +12,16 @@ const leyenda = [
 
 export default function GrillaHorarios({ horarios, valor, onCambiar, hayFecha, conLeyenda = true }) {
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-linea bg-white p-5 sm:p-6">
-      <h3 className="font-serif text-[22px] text-carbon">Horas Disponibles</h3>
+    <div className="@container flex flex-col gap-6 rounded-xl border border-linea bg-white p-5 sm:p-6">
+      <h3 className="font-serif text-xl text-carbon">Horas Disponibles</h3>
       <div className="flex items-center justify-center rounded-lg border border-linea bg-crema px-4 py-3" aria-live="polite">
         {valor ? (
-          <span className="flex items-center gap-2 rounded-full bg-oro px-3 py-2 text-xs font-bold text-white">
-            <img src={iconoReloj} alt="" width="14" height="14" />
+          <span className="flex items-center gap-2 rounded-full bg-oro px-4 py-2 text-center text-sm font-bold text-carbon">
+            <Clock size={16} strokeWidth={2.5} aria-hidden="true" />
             Horario seleccionado: {valor}
           </span>
         ) : (
-          <span className="text-xs text-grafito">
+          <span className="text-sm text-grafito">
             {hayFecha ? 'Elige una hora para continuar' : 'Primero elige una fecha en el calendario'}
           </span>
         )}
@@ -29,7 +29,7 @@ export default function GrillaHorarios({ horarios, valor, onCambiar, hayFecha, c
 
       {hayFecha &&
         (horarios.length > 0 ? (
-          <div role="group" aria-label="Horarios" className="flex flex-wrap justify-center gap-3">
+          <div role="group" aria-label="Horarios" className="grid grid-cols-3 gap-3 @md:grid-cols-4 @xl:grid-cols-6">
             {horarios.map(({ hora, disponible }) => {
               const seleccionado = hora === valor
               return (
@@ -40,12 +40,12 @@ export default function GrillaHorarios({ horarios, valor, onCambiar, hayFecha, c
                   onClick={() => onCambiar(hora)}
                   aria-pressed={seleccionado}
                   aria-label={`${hora}${disponible ? '' : ', no disponible'}`}
-                  className={`w-[74px] rounded py-3 text-[13px] transition-colors ${
+                  className={`rounded border px-2 py-3 text-sm tabular-nums transition-colors ${
                     seleccionado
-                      ? 'bg-oro font-bold text-white'
+                      ? 'border-carbon bg-oro font-bold text-carbon'
                       : disponible
-                        ? 'border border-linea text-carbon hover:border-oro'
-                        : 'cursor-not-allowed border border-linea text-carbon line-through opacity-40'
+                        ? 'border-grafito text-carbon hover:border-oro hover:bg-crema'
+                        : 'cursor-not-allowed border-dashed border-grafito/50 text-grafito/60 line-through'
                   }`}
                 >
                   {hora}
@@ -54,7 +54,7 @@ export default function GrillaHorarios({ horarios, valor, onCambiar, hayFecha, c
             })}
           </div>
         ) : (
-          <p className="text-center text-sm text-grafito">No hay horarios para esta fecha. Prueba con otro día.</p>
+          <p className="text-center text-base text-grafito">No hay horarios para esta fecha. Prueba con otro día.</p>
         ))}
 
       {conLeyenda && (
@@ -66,8 +66,8 @@ export default function GrillaHorarios({ horarios, valor, onCambiar, hayFecha, c
                 <img src={item.icono} alt="" width="14" height="14" />
               </span>
               <div className="flex flex-col gap-0.5">
-                <p className="text-[13px] font-bold text-carbon">{item.titulo}</p>
-                <p className="text-xs text-grafito">{item.texto}</p>
+                <p className="text-sm font-bold text-carbon">{item.titulo}</p>
+                <p className="text-sm text-grafito">{item.texto}</p>
               </div>
             </div>
           ))}

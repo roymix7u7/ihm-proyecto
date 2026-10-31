@@ -43,7 +43,7 @@ export default function ModalEditar({ reserva, abierto, onCerrar, onGuardar }) {
 
   return (
     <Modal abierto={abierto} onCerrar={onCerrar} bloqueado={cargando} titulo="Editar tu reserva" className="max-w-[860px]">
-      <p className="text-center text-sm text-grafito">
+      <p className="text-center text-base text-grafito">
         Puedes cambiar la fecha, la hora y tu solicitud especial. Para cambiar el número de personas o el ambiente, cancela
         esta reserva y crea una nueva.
       </p>

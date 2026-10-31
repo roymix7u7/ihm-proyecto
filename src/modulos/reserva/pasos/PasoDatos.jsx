@@ -61,7 +61,7 @@ export default function PasoDatos() {
           <div className="grid gap-6 sm:grid-cols-2">
             <Campo id="telefono" etiqueta="Teléfono" obligatorio ayuda="Ej. +51 987 654 321" error={errores.telefono}>
               <div className="relative">
-                <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm text-grafito/60">
+                <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-base text-grafito/60">
                   +51
                 </span>
                 <input
@@ -70,7 +70,7 @@ export default function PasoDatos() {
                   inputMode="numeric"
                   autoComplete="tel-national"
                   placeholder="987 654 321"
-                  className={`${claseEntrada} pl-12`}
+                  className={`${claseEntrada} pl-[4.25rem]`}
                 />
               </div>
             </Campo>

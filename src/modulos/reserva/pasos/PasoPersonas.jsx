@@ -43,14 +43,14 @@ export default function PasoPersonas() {
           <BotonContador onClick={() => cambiar(-1)} disabled={personas <= MIN} etiqueta="Quitar una persona">
             –
           </BotonContador>
-          <output aria-live="polite" aria-label={`${personas} personas`} className="w-24 text-center font-serif text-[80px] leading-none text-carbon">
+          <output aria-live="polite" aria-label={`${personas} personas`} className="w-24 text-center font-serif text-8xl leading-none text-carbon">
             {personas}
           </output>
           <BotonContador onClick={() => cambiar(1)} disabled={personas >= MAX} etiqueta="Agregar una persona">
             +
           </BotonContador>
         </div>
-        <p className="text-center text-[15px] text-grafito">
+        <p className="text-center text-base text-grafito">
           S/ {GARANTIA} por persona como adelanto de reserva · Mínimo {MIN} personas · Máximo {MAX} personas
         </p>
       </div>

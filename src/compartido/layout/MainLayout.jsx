@@ -12,7 +12,7 @@ export default function MainLayout({ footerCompacto = false }) {
   }, [pathname])
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="alto-pantalla flex flex-col">
       <Navbar />
       <main className="flex-1">
         <Outlet />

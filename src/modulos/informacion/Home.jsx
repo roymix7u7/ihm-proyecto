@@ -24,8 +24,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-carbon/50" />
 
         <div className="relative flex max-w-[800px] flex-col gap-5">
-          <Eyebrow className="text-xs">Sabores de Humo, Fuego y Memoria</Eyebrow>
-          <h1 className="font-serif text-5xl leading-[0.95] text-white md:text-[64px] lg:text-[80px]">
+          <Eyebrow className="text-sm">Sabores de Humo, Fuego y Memoria</Eyebrow>
+          <h1 className="font-serif text-5xl leading-[0.95] text-white md:text-7xl lg:text-8xl">
             Descubra el origen de la alta cocina ancestral
           </h1>
         </div>
@@ -46,7 +46,7 @@ export default function Home() {
             <Eyebrow>La Arquitectura de la Mesa</Eyebrow>
             <h2 className="font-serif text-4xl text-carbon lg:text-5xl">Tres atmósferas, un mismo relato</h2>
           </div>
-          <p className="max-w-[400px] text-[15px] leading-normal text-grafito">
+          <p className="max-w-[400px] text-base leading-normal text-grafito">
             Cada rincón de Ceniza está diseñado para transformar el acto de comer en un ritual íntimo y sublime.
           </p>
         </div>
@@ -68,8 +68,8 @@ export default function Home() {
         />
         <div className="flex flex-1 flex-col gap-8">
           <div className="flex flex-col gap-4">
-            <Eyebrow className="text-xs">La Filosofía de la Ceniza</Eyebrow>
-            <h2 className="font-serif text-4xl leading-[1.05] text-carbon lg:text-[56px]">
+            <Eyebrow className="text-sm">La Filosofía de la Ceniza</Eyebrow>
+            <h2 className="font-serif text-4xl leading-[1.05] text-carbon lg:text-6xl">
               Transformar el fuego en un lenguaje absoluto
             </h2>
           </div>
@@ -80,7 +80,7 @@ export default function Home() {
           </p>
           <ul className="flex flex-col gap-4">
             {pilares.map((pilar) => (
-              <li key={pilar} className="flex items-center gap-4 text-sm font-semibold text-carbon">
+              <li key={pilar} className="flex items-center gap-4 text-base font-semibold text-carbon">
                 <span className="h-px w-5 shrink-0 bg-oro" aria-hidden="true" />
                 {pilar}
               </li>
@@ -100,7 +100,7 @@ export default function Home() {
           {destacadosHome.map((plato) => (
             <li key={plato.id} className="flex flex-col gap-2">
               <h3 className="font-serif text-2xl text-carbon">{plato.nombre}</h3>
-              <p className="text-sm leading-normal text-grafito">{plato.descripcion}</p>
+              <p className="text-base leading-normal text-grafito">{plato.descripcion}</p>
             </li>
           ))}
         </ul>

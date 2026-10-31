@@ -19,7 +19,7 @@ export default function Temporizador({ compacto = false, className = '' }) {
 
   if (compacto) {
     return (
-      <p className={`flex items-center gap-2 text-sm text-carbon ${className}`}>
+      <p className={`flex items-center gap-2 text-base text-carbon ${className}`}>
         Tiempo restante
         <span
           role="timer"
@@ -36,11 +36,11 @@ export default function Temporizador({ compacto = false, className = '' }) {
 
   return (
     <div className={`flex flex-col items-center gap-2 ${className}`}>
-      <p className="font-serif text-[28px] text-carbon">Tiempo restante</p>
+      <p className="font-serif text-3xl text-carbon">Tiempo restante</p>
       <span
         role="timer"
         aria-label={`Tiempo restante ${formatear(restante)}`}
-        className={`flex h-[38px] w-[123px] items-center justify-center rounded-[30px] font-serif text-[28px] text-crema transition-colors ${
+        className={`flex items-center justify-center rounded-[30px] px-6 py-1 font-serif text-3xl text-crema transition-colors ${
           urgente ? 'bg-error' : 'bg-oro'
         }`}
       >

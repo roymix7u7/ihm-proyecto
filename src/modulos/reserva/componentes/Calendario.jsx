@@ -23,7 +23,7 @@ export default function Calendario({ valor, onCambiar, estado, minima, maxima })
   return (
     <div className="flex flex-col gap-6 rounded-xl border border-linea bg-white p-5 sm:p-6">
       <div className="flex items-center justify-between">
-        <h3 className="font-serif text-[22px] text-carbon" aria-live="polite">
+        <h3 className="font-serif text-xl text-carbon" aria-live="polite">
           {nombreMes(mes.getMonth())} {mes.getFullYear()}
         </h3>
         <div className="flex gap-2 text-base font-semibold">
@@ -48,9 +48,9 @@ export default function Calendario({ valor, onCambiar, estado, minima, maxima })
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-x-1 gap-y-1 text-center">
+      <div className="grid grid-cols-7 gap-x-2 gap-y-2 text-center sm:gap-x-4">
         {DIAS.map((dia) => (
-          <span key={dia} className="pb-2 text-[11px] font-semibold text-grafito" aria-hidden="true">
+          <span key={dia} className="pb-2 text-xs font-semibold text-grafito" aria-hidden="true">
             {dia}
           </span>
         ))}
@@ -70,12 +70,12 @@ export default function Calendario({ valor, onCambiar, estado, minima, maxima })
                 disponible ? '' : `, no disponible: ${motivo.toLowerCase()}`
               }`}
               title={disponible ? undefined : motivo}
-              className={`mx-auto flex h-10 w-full max-w-12 items-center justify-center rounded-[22px] text-[13px] transition-colors ${
+              className={`mx-auto flex h-11 w-full max-w-[120px] items-center justify-center rounded-full border text-sm transition-colors ${
                 seleccionado
-                  ? 'bg-oro font-bold text-white'
+                  ? 'border-carbon bg-oro font-bold text-carbon'
                   : disponible
-                    ? 'text-carbon hover:bg-crema hover:ring-1 hover:ring-oro'
-                    : 'cursor-not-allowed border border-linea text-grafito line-through'
+                    ? 'border-transparent text-carbon hover:border-oro hover:bg-crema'
+                    : 'cursor-not-allowed border-grafito/40 text-grafito line-through'
               }`}
             >
               {dia.getDate()}

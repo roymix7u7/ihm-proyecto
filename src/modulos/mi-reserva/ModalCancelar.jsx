@@ -23,7 +23,7 @@ export default function ModalCancelar({ reserva, abierto, onCerrar, onConfirmar 
 
   return (
     <Modal abierto={abierto} onCerrar={onCerrar} bloqueado={cargando} titulo="¿Deseas cancelar tu reserva?">
-      <div className="flex w-full flex-col gap-4 text-sm text-grafito">
+      <div className="flex w-full flex-col gap-4 text-base text-grafito">
         <p className="font-medium">Antes de continuar, ten en cuenta nuestra política de cancelación:</p>
         <ul className="flex flex-col gap-1">
           <li>• Más de 48 horas antes de la reserva: se realizará la devolución del 100 % del monto abonado.</li>

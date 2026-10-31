@@ -15,12 +15,12 @@ export default function AmbienteCard({ ambiente }) {
       </Link>
       <div className="flex flex-col gap-2">
         <Eyebrow>{ambiente.categoria}</Eyebrow>
-        <h3 className="font-serif text-[32px] leading-tight text-carbon">
+        <h3 className="font-serif text-4xl leading-tight text-carbon">
           <Link to={`/ambientes/${ambiente.slug}`} className="hover:text-oro">
             {ambiente.nombre}
           </Link>
         </h3>
-        <p className="text-sm leading-[1.6] text-grafito">{ambiente.resumen}</p>
+        <p className="text-base leading-[1.6] text-grafito">{ambiente.resumen}</p>
       </div>
     </article>
   )

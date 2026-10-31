@@ -6,7 +6,7 @@ export default function BotonesModal({ textoVolver, onVolver, textoConfirmar, on
         type="button"
         onClick={onVolver}
         disabled={cargando}
-        className="rounded bg-linea px-8 py-4 text-[13px] font-bold uppercase text-grafito transition-colors hover:bg-[#e0d9cd] disabled:opacity-50"
+        className="rounded bg-linea px-8 py-4 text-sm font-bold uppercase text-grafito transition-colors hover:bg-[#e0d9cd] disabled:opacity-50"
       >
         {textoVolver}
       </button>
@@ -14,7 +14,7 @@ export default function BotonesModal({ textoVolver, onVolver, textoConfirmar, on
         type="button"
         onClick={onConfirmar}
         disabled={cargando}
-        className="rounded bg-oro px-8 py-4 text-[13px] font-bold uppercase text-grafito transition-colors hover:bg-[#b08c48] disabled:opacity-60"
+        className="rounded bg-oro px-8 py-4 text-sm font-bold uppercase text-grafito transition-colors hover:bg-[#b08c48] disabled:opacity-60"
       >
         {cargando ? 'Procesando…' : textoConfirmar}
       </button>

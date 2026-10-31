@@ -8,7 +8,7 @@ export default function AvisoValidacion({ tipo = 'error', children }) {
   return (
     <div
       role={esError ? 'alert' : 'status'}
-      className={`flex items-start gap-3 rounded border p-3.5 text-sm ${
+      className={`flex items-start gap-3 rounded border p-3.5 text-base ${
         esError ? 'border-error bg-error-suave text-error' : 'border-exito bg-exito-suave text-exito'
       }`}
     >

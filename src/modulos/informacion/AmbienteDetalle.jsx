@@ -41,7 +41,7 @@ export default function AmbienteDetalle() {
           <Breadcrumb
             items={[{ label: 'Inicio', to: '/' }, { label: 'Ambientes', to: '/ambientes' }, { label: nombreCorto }]}
           />
-          <h1 className="font-serif text-5xl text-carbon lg:text-[56px]">{ambiente.nombre}</h1>
+          <h1 className="font-serif text-5xl text-carbon lg:text-6xl">{ambiente.nombre}</h1>
         </div>
         <p className="text-base leading-[1.8] text-grafito">{ambiente.descripcion_detalle}</p>
         <div className="flex flex-wrap gap-4">
@@ -57,12 +57,12 @@ export default function AmbienteDetalle() {
           </Button>
         </div>
         <div className="flex flex-col gap-6 pt-3">
-          <Eyebrow className="text-xs">Características del espacio</Eyebrow>
+          <Eyebrow className="text-sm">Características del espacio</Eyebrow>
           <dl className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
             {ambiente.caracteristicas.map((caracteristica) => (
               <div key={caracteristica.tipo} className="flex flex-col gap-1">
-                <dt className="text-[11px] font-bold uppercase text-carbon">{caracteristica.tipo}</dt>
-                <dd className="text-sm text-grafito">{caracteristica.valor}</dd>
+                <dt className="text-xs font-bold uppercase text-carbon">{caracteristica.tipo}</dt>
+                <dd className="text-base text-grafito">{caracteristica.valor}</dd>
               </div>
             ))}
           </dl>
@@ -71,7 +71,7 @@ export default function AmbienteDetalle() {
 
       {ambiente.momentos.length > 0 && (
         <section className="flex flex-col gap-8 px-5 pb-16 md:px-10 lg:px-20 lg:pb-[100px]">
-          <h2 className="font-serif text-[28px] text-carbon lg:text-[32px]">
+          <h2 className="font-serif text-3xl text-carbon lg:text-4xl">
             Así se vive este espacio en tus momentos especiales
           </h2>
           <div className="grid gap-6 sm:grid-cols-3">

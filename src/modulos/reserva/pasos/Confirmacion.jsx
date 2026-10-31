@@ -37,24 +37,24 @@ export default function Confirmacion() {
         <div className="flex flex-col items-center gap-5 text-center">
           <img src={iconoConfirmado} alt="" width="80" height="80" />
           <div className="flex flex-col items-center gap-2">
-            <h1 className="font-serif text-4xl text-carbon sm:text-[56px]">¡Tu reserva está confirmada!</h1>
-            <p className="flex items-center gap-2 text-sm font-semibold text-oro">
+            <h1 className="font-serif text-4xl text-carbon sm:text-6xl">¡Tu reserva está confirmada!</h1>
+            <p className="flex items-center gap-2 text-base font-semibold text-oro">
               <img src={iconoCheckOro} alt="" width="16" height="16" />
               Paso 7 de 7 completado
             </p>
             <p className="text-lg text-grafito">Te esperamos para vivir una experiencia memorable en Ceniza Alta Cocina</p>
-            <p className="text-sm text-grafito opacity-70">Código de reserva: {reserva.codigo_reserva}</p>
+            <p className="text-base text-grafito opacity-70">Código de reserva: {reserva.codigo_reserva}</p>
           </div>
         </div>
 
-        <article className="flex w-full max-w-[720px] flex-col gap-8 rounded-xl border border-linea bg-white p-6 sm:p-12">
+        <article className="flex w-full max-w-[880px] flex-col gap-8 rounded-xl border border-linea bg-white p-6 sm:p-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
               <Eyebrow>Código de reserva</Eyebrow>
               <p className="text-xl font-bold text-carbon">{reserva.codigo_reserva}</p>
-              <p className="text-xs text-grafito opacity-70">Preséntalo al llegar al restaurante</p>
+              <p className="text-sm text-grafito opacity-70">Preséntalo al llegar al restaurante</p>
             </div>
-            <span className="flex items-center gap-2 rounded-full bg-oro px-4 py-1.5 text-xs font-bold uppercase text-white">
+            <span className="flex items-center gap-2 rounded-full bg-oro px-4 py-1.5 text-sm font-bold uppercase text-white">
               <img src={iconoCheckLeyenda} alt="" width="14" height="14" />
               Confirmada
             </span>
@@ -63,7 +63,7 @@ export default function Confirmacion() {
           <dl className="grid gap-6 sm:grid-cols-2 sm:gap-x-8">
             <div className="flex flex-col gap-1">
               <dt><Eyebrow>Ambiente</Eyebrow></dt>
-              <dd className="font-serif text-[22px] text-carbon">{reserva.ambiente.nombre}</dd>
+              <dd className="font-serif text-xl text-carbon">{reserva.ambiente.nombre}</dd>
             </div>
             <div className="flex flex-col gap-1">
               <dt><Eyebrow>Personas</Eyebrow></dt>
@@ -79,26 +79,26 @@ export default function Confirmacion() {
             </div>
             <div className="flex flex-col gap-1">
               <dt><Eyebrow>Garantía pagada</Eyebrow></dt>
-              <dd className="font-serif text-[22px] text-oro">{soles(reserva.monto_garantia)}</dd>
+              <dd className="font-serif text-xl text-oro">{soles(reserva.monto_garantia)}</dd>
             </div>
           </dl>
           <hr className="border-linea/70" />
           <div className="flex flex-col gap-2">
             <Eyebrow>Información del titular</Eyebrow>
-            <p className="text-[15px] font-semibold text-carbon">{reserva.contacto.nombre}</p>
-            <p className="text-[13px] break-all text-grafito">
+            <p className="text-base font-semibold text-carbon">{reserva.contacto.nombre}</p>
+            <p className="text-sm break-all text-grafito">
               {reserva.contacto.correo} • +51 {mascaraTelefono(reserva.contacto.telefono)}
             </p>
           </div>
           <hr className="border-linea" />
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="max-w-[380px] text-xs text-grafito">
+            <p className="max-w-[380px] text-sm text-grafito">
               Se ha enviado una copia detallada de tu confirmación de reserva y comprobante al correo proporcionado.
             </p>
             <button
               type="button"
               onClick={() => descargarComprobante(reserva)}
-              className="flex shrink-0 items-center gap-2 border border-linea px-6 py-3.5 text-[11px] font-bold uppercase text-grafito transition-colors hover:border-carbon hover:text-carbon"
+              className="flex shrink-0 items-center gap-2 border border-linea px-6 py-3.5 text-xs font-bold uppercase text-grafito transition-colors hover:border-carbon hover:text-carbon"
             >
               <img src={iconoDescargar} alt="" width="14" height="14" />
               Descargar comprobante
@@ -107,10 +107,10 @@ export default function Confirmacion() {
         </article>
 
         <div className="flex w-full flex-col justify-center gap-4 sm:flex-row sm:gap-6">
-          <Button to={`/mi-reserva/${reserva.codigo_reserva}`} variante="oscuro" className="rounded px-10 py-4 text-[13px]">
+          <Button to={`/mi-reserva/${reserva.codigo_reserva}`} variante="oscuro" className="rounded px-10 py-4 text-sm">
             Ver detalles de mi reserva
           </Button>
-          <Button to="/" variante="contorno-oscuro" className="rounded px-10 py-4 text-[13px]">
+          <Button to="/" variante="contorno-oscuro" className="rounded px-10 py-4 text-sm">
             Volver al inicio
           </Button>
         </div>

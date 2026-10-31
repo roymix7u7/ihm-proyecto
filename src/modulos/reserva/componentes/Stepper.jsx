@@ -2,18 +2,21 @@ import { Link } from 'react-router'
 import iconoCheck from '../../../assets/icons/check-blanco.svg'
 import { pasos } from '../pasos.js'
 
+// Círculo del paso (20 px en Figma). Va en rem para crecer junto con el texto
+// cuando se usa el control de tamaño de accesibilidad, sin que el número se salga.
 function Indicador({ estado, numero }) {
+  const base = 'flex size-[1.625rem] shrink-0 items-center justify-center rounded-full'
   if (estado === 'completado') {
     return (
-      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-carbon">
-        <img src={iconoCheck} alt="" width="10" height="10" />
+      <span className={`${base} bg-carbon`}>
+        <img src={iconoCheck} alt="" width="10" height="10" className="size-[0.75rem]" />
       </span>
     )
   }
   return (
     <span
-      className={`flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${
-        estado === 'actual' ? 'bg-oro text-white' : 'border border-grafito text-grafito'
+      className={`${base} text-[0.875rem] leading-none font-bold tabular-nums ${
+        estado === 'actual' ? 'bg-oro text-white' : 'border-[1.5px] border-grafito text-grafito'
       }`}
     >
       {numero}
@@ -27,7 +30,7 @@ export default function Stepper({ actual, bloqueado = false }) {
   return (
     <nav aria-label="Progreso de la reserva" className="border-b border-linea px-5 pt-6 pb-5 md:px-10 lg:px-20 lg:pt-10 lg:pb-6">
       <div className="lg:hidden">
-        <p className="text-xs text-grafito">
+        <p className="text-sm text-grafito">
           Paso {actual} de 7 · <span className="font-semibold text-oro">{pasoActual.label}</span>
         </p>
         <div
@@ -42,14 +45,14 @@ export default function Stepper({ actual, bloqueado = false }) {
         </div>
       </div>
 
-      <ol className="hidden items-center justify-between lg:flex">
+      <ol className="hidden flex-wrap items-center justify-between gap-x-8 gap-y-3 lg:flex">
         {pasos.map((paso) => {
           const estado = paso.numero < actual ? 'completado' : paso.numero === actual ? 'actual' : 'pendiente'
           const contenido = (
             <>
               <Indicador estado={estado} numero={paso.numero} />
               <span
-                className={`text-xs ${
+                className={`text-sm ${
                   estado === 'actual' ? 'font-semibold text-oro' : estado === 'completado' ? 'text-carbon' : 'text-grafito'
                 }`}
               >
@@ -60,12 +63,12 @@ export default function Stepper({ actual, bloqueado = false }) {
           return (
             <li key={paso.numero}>
               {estado === 'completado' && paso.ruta && !bloqueado ? (
-                <Link to={paso.ruta} className="flex items-center gap-2 rounded hover:underline">
+                <Link to={paso.ruta} className="flex items-center gap-2.5 rounded hover:underline">
                   {contenido}
                   <span className="sr-only">(completado, volver a este paso)</span>
                 </Link>
               ) : (
-                <span className="flex items-center gap-2" aria-current={estado === 'actual' ? 'step' : undefined}>
+                <span className="flex items-center gap-2.5" aria-current={estado === 'actual' ? 'step' : undefined}>
                   {contenido}
                 </span>
               )}

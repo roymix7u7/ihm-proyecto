@@ -25,7 +25,7 @@ export default function PasoFechaHora() {
 
   return (
     <CheckoutLayout paso={2} titulo="Selecciona fecha y horario">
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-10">
+      <div className="flex flex-col gap-6">
         <Calendario valor={fecha} onCambiar={elegirFecha} estado={estadoFecha} minima={minima} maxima={maxima} />
         <GrillaHorarios
           horarios={horarios}

@@ -58,12 +58,12 @@ export default function Modal({ abierto, onCerrar, titulo, icono, bloqueado = fa
         aria-labelledby={idTitulo}
         tabIndex={-1}
         className={twMerge(
-          'my-auto flex w-full max-w-[480px] flex-col items-center gap-6 rounded-xl bg-white p-8 shadow-[0_16px_20px_rgba(21,21,21,0.13)] outline-none sm:p-12',
+          'my-auto flex w-full max-w-[560px] flex-col items-center gap-6 rounded-xl bg-white p-8 shadow-[0_16px_20px_rgba(21,21,21,0.13)] outline-none sm:p-12',
           className,
         )}
       >
         {icono}
-        <h2 id={idTitulo} className="text-center font-serif text-[28px] leading-tight text-carbon sm:text-[32px]">
+        <h2 id={idTitulo} className="text-center font-serif text-3xl leading-tight text-carbon sm:text-4xl">
           {titulo}
         </h2>
         {children}

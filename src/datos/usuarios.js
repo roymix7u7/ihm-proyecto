@@ -1,4 +1,4 @@
-import { soloDigitos } from '../compartido/formularios/validaciones.js'
+import { limpiarDocumento, soloDigitos } from '../compartido/formularios/validaciones.js'
 import { esperar, guardar, leer, siguienteId } from './bd.js'
 
 function sinPassword(usuario) {
@@ -22,7 +22,11 @@ export async function registrarUsuario(datos) {
   const correo = datos.correo.trim().toLowerCase()
   const errores = {}
   if (bd.usuarios.some((u) => u.correo.toLowerCase() === correo)) errores.correo = 'Ya existe una cuenta con este correo.'
-  if (bd.usuarios.some((u) => u.dni === soloDigitos(datos.dni))) errores.dni = 'Ya existe una cuenta con este DNI.'
+  const tipoDocumento = datos.tipo_documento ?? 'DNI'
+  const numeroDocumento = limpiarDocumento(datos.numero_documento, tipoDocumento)
+  if (bd.usuarios.some((u) => (u.tipo_documento ?? 'DNI') === tipoDocumento && u.dni === numeroDocumento)) {
+    errores.numero_documento = 'Ya existe una cuenta con este documento.'
+  }
   if (Object.keys(errores).length) {
     const error = new Error('No pudimos crear tu cuenta. Revisa los campos marcados.')
     error.campos = errores
@@ -32,7 +36,8 @@ export async function registrarUsuario(datos) {
   const usuario = {
     id: siguienteId(bd.usuarios),
     nombre_completo: datos.nombre_completo.trim().replace(/\s+/g, ' '),
-    dni: soloDigitos(datos.dni),
+    tipo_documento: tipoDocumento, // no está en el modelo: 'DNI' | 'CE' | 'PASAPORTE'
+    dni: numeroDocumento, // número del documento elegido (el modelo solo tiene la columna dni)
     correo,
     password: datos.password,
     telefono: soloDigitos(datos.telefono),

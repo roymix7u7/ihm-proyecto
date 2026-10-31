@@ -21,6 +21,7 @@ function semilla() {
       {
         id: 1,
         nombre_completo: 'Carlos Alonso Mendoza Alvarez',
+        tipo_documento: 'DNI',
         dni: '72845196',
         correo: 'carlos.menalv@gmail.com',
         password: 'Ceniza2026',

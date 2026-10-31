@@ -1,7 +1,6 @@
 const columnas = [
   {
     titulo: 'Horario',
-    ancho: 'sm:w-[200px]',
     filas: [
       { texto: 'Martes a Sábado' },
       { texto: '13:00 – 16:00 | 19:30 – 23:00', secundario: true },
@@ -11,7 +10,6 @@ const columnas = [
   },
   {
     titulo: 'Contacto',
-    ancho: 'sm:w-[200px]',
     filas: [
       { texto: 'Av. Camino Real 1244' },
       { texto: 'San Isidro, Lima', secundario: true },
@@ -21,7 +19,6 @@ const columnas = [
   },
   {
     titulo: 'Social',
-    ancho: 'sm:w-[120px]',
     filas: [{ texto: 'Instagram', href: '#' }, { texto: 'Facebook', href: '#' }, { texto: 'Spotify', href: '#' }],
   },
 ]
@@ -32,14 +29,14 @@ function FooterCompacto() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div className="flex flex-col gap-1 whitespace-nowrap">
           <p className="font-serif text-3xl leading-none">CENIZA</p>
-          <p className="text-[11px] font-semibold uppercase text-oro">Alta Cocina de Origen</p>
+          <p className="text-xs font-semibold uppercase text-oro">Alta Cocina de Origen</p>
         </div>
-        <p className="max-w-[440px] text-sm leading-[1.3] opacity-70">
+        <p className="max-w-[440px] text-base leading-[1.3] opacity-70">
           Un homenaje a los fuegos primigenios y la herencia gastronómica. Platos esculpidos por el humo, la tierra y la
           paciencia.
         </p>
       </div>
-      <div className="flex flex-col justify-between gap-2 border-t border-linea/10 pt-6 text-xs sm:flex-row">
+      <div className="flex flex-col justify-between gap-2 border-t border-linea/10 pt-6 text-sm sm:flex-row">
         <p className="opacity-40">© 2026 Ceniza Alta Cocina. Reservados todos los derechos.</p>
         <p className="opacity-40">Diseño Editorial y Gastronómico</p>
       </div>
@@ -54,22 +51,22 @@ export default function Footer({ compacto = false }) {
       <div className="flex flex-col justify-between gap-12 lg:flex-row">
         <div className="flex max-w-[400px] flex-col gap-6">
           <div className="flex flex-col gap-1 whitespace-nowrap">
-            <p className="font-serif text-[44px] leading-none">CENIZA</p>
-            <p className="text-[11px] font-semibold uppercase text-oro">Alta Cocina de Origen</p>
+            <p className="font-serif text-5xl leading-none">CENIZA</p>
+            <p className="text-xs font-semibold uppercase text-oro">Alta Cocina de Origen</p>
           </div>
-          <p className="text-sm leading-[1.6] opacity-70">
+          <p className="text-base leading-[1.6] opacity-70">
             Un homenaje a los fuegos primigenios y la herencia gastronómica. Platos esculpidos por el humo, la tierra y
             la paciencia.
           </p>
         </div>
 
-        <div className="grid gap-10 sm:flex sm:gap-20">
+        <div className="grid gap-10 sm:flex sm:flex-wrap sm:gap-x-16 sm:gap-y-10">
           {columnas.map((columna) => (
-            <div key={columna.titulo} className={`flex flex-col gap-5 ${columna.ancho}`}>
-              <h2 className="text-xs font-bold uppercase text-oro">{columna.titulo}</h2>
+            <div key={columna.titulo} className={`flex flex-col gap-5`}>
+              <h2 className="text-sm font-bold uppercase text-oro">{columna.titulo}</h2>
               <ul className="flex flex-col gap-2">
                 {columna.filas.map((fila) => {
-                  const clase = fila.secundario ? 'text-[13px] opacity-60' : 'text-sm opacity-90'
+                  const clase = fila.secundario ? 'text-sm opacity-60' : 'text-base opacity-90'
                   return (
                     <li key={fila.texto} className={clase}>
                       {fila.href ? (
@@ -88,7 +85,7 @@ export default function Footer({ compacto = false }) {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between gap-2 border-t border-linea/10 pt-16 text-xs sm:flex-row">
+      <div className="flex flex-col justify-between gap-2 border-t border-linea/10 pt-16 text-sm sm:flex-row">
         <p className="opacity-40">© 2026 Ceniza Alta Cocina. Reservados todos los derechos.</p>
         <p className="opacity-40">Diseño Editorial y Gastronómico</p>
       </div>

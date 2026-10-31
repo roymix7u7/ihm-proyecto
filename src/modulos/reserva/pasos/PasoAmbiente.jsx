@@ -11,12 +11,12 @@ import { disponibilidadAmbientes } from '../../../datos/disponibilidad.js'
 
 function Estado({ disponible }) {
   return disponible ? (
-    <span className="flex items-center gap-1.5 rounded bg-[#f3ece3] px-2.5 py-1 text-[10px] font-bold uppercase text-oro">
+    <span className="flex items-center gap-1.5 rounded bg-[#f3ece3] px-2.5 py-1 text-xs font-bold uppercase text-oro">
       <img src={iconoCheckCirculo} alt="" width="12" height="12" />
       Disponible
     </span>
   ) : (
-    <span className="flex items-center gap-1.5 rounded bg-[#f5f5f5] px-2.5 py-1 text-[10px] font-bold uppercase text-grafito">
+    <span className="flex items-center gap-1.5 rounded bg-[#f5f5f5] px-2.5 py-1 text-xs font-bold uppercase text-grafito">
       <img src={iconoXCirculo} alt="" width="12" height="12" />
       No disponible
     </span>
@@ -63,8 +63,8 @@ export default function PasoAmbiente() {
                     <Eyebrow>{ambiente.categoria}</Eyebrow>
                     <Estado disponible={disponible} />
                   </div>
-                  <h2 className="font-serif text-[28px] text-carbon">{ambiente.nombre}</h2>
-                  <p className="text-sm leading-normal text-grafito">{ambiente.resumen}</p>
+                  <h2 className="font-serif text-3xl text-carbon">{ambiente.nombre}</h2>
+                  <p className="text-base leading-normal text-grafito">{ambiente.resumen}</p>
                 </div>
                 {disponible ? (
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -72,7 +72,7 @@ export default function PasoAmbiente() {
                       href={`/ambientes/${ambiente.slug}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs text-grafito underline-offset-2 hover:text-carbon hover:underline"
+                      className="text-sm text-grafito underline-offset-2 hover:text-carbon hover:underline"
                     >
                       Vive la experiencia
                       <span className="sr-only"> de {ambiente.nombre} (se abre en una pestaña nueva)</span>
@@ -88,11 +88,11 @@ export default function PasoAmbiente() {
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="max-w-[240px] text-xs font-light text-grafito">{motivo}</p>
+                    <p className="max-w-[240px] text-sm font-light text-grafito">{motivo}</p>
                     <button
                       type="button"
                       onClick={() => navigate('/reservar/fecha-hora')}
-                      className="rounded border border-linea px-4 py-2.5 text-[11px] font-bold uppercase text-grafito hover:border-carbon hover:text-carbon"
+                      className="rounded border border-linea px-4 py-2.5 text-xs font-bold uppercase text-grafito hover:border-carbon hover:text-carbon"
                     >
                       Volver a pasos anteriores
                     </button>
@@ -103,7 +103,7 @@ export default function PasoAmbiente() {
           )
         })}
       </ul>
-      <p className="text-[13px] text-grafito">
+      <p className="text-sm text-grafito">
         * La disponibilidad se confirma según fecha y horario seleccionados en los pasos anteriores. Si un ambiente no
         está disponible, puedes editar tu selección o continuar con una alternativa.
       </p>

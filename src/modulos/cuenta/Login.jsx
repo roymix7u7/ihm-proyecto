@@ -38,13 +38,13 @@ function ModalRecuperar({ abierto, onCerrar, correoInicial }) {
             Si {correo.trim()} está registrado, recibirás un enlace para crear una nueva contraseña en los próximos
             minutos. Revisa también tu carpeta de spam.
           </AvisoValidacion>
-          <Button variante="oscuro" onClick={onCerrar} className="rounded px-8 py-4 text-[13px]">
+          <Button variante="oscuro" onClick={onCerrar} className="rounded px-8 py-4 text-sm">
             Entendido
           </Button>
         </>
       ) : (
         <>
-          <p className="text-center text-sm text-grafito">
+          <p className="text-center text-base text-grafito">
             Escribe el correo de tu cuenta y te enviaremos un enlace para restablecerla.
           </p>
           <Campo id="correo-recuperar" etiqueta="Correo electrónico" obligatorio error={error} className="w-full">
@@ -112,7 +112,7 @@ export default function Login() {
       <form
         onSubmit={enviar}
         noValidate
-        className="flex w-full max-w-[600px] flex-col gap-5 rounded-xl border border-linea bg-white p-6 sm:p-9"
+        className="flex w-full max-w-[720px] flex-col gap-5 rounded-xl border border-linea bg-white p-6 sm:p-9"
       >
         <Campo id="correo" etiqueta="Correo electrónico" obligatorio error={errores.correo}>
           <input {...props('correo')} type="email" autoComplete="email" placeholder="nombre@correo.com" className={claseEntrada} />
@@ -130,28 +130,28 @@ export default function Login() {
           <Casilla id="mostrar-contrasena" checked={verContrasena} onChange={setVerContrasena}>
             Mostrar contraseña
           </Casilla>
-          <button type="button" onClick={() => setRecuperar(true)} className="text-[13px] font-semibold text-oro hover:underline">
+          <button type="button" onClick={() => setRecuperar(true)} className="text-sm font-semibold text-oro hover:underline">
             ¿Olvidaste tu contraseña?
           </button>
         </div>
         <AvisoValidacion>{errorGeneral || (hayErrores && 'Completa los campos marcados para iniciar sesión.')}</AvisoValidacion>
-        <Button type="submit" variante="oscuro" disabled={cargando} className="h-[52px] w-full rounded text-[13px]">
+        <Button type="submit" variante="oscuro" disabled={cargando} className="min-h-14 w-full rounded text-sm">
           {cargando ? 'Ingresando…' : 'Iniciar sesión'}
         </Button>
-        <p className="text-center text-xs text-grafito">🔒 Tus datos viajan protegidos y nunca compartimos tu información.</p>
+        <p className="text-center text-sm text-grafito">🔒 Tus datos viajan protegidos y nunca compartimos tu información.</p>
         <Button
           to={`/registro${params.get('redirect') ? `?redirect=${encodeURIComponent(destino)}` : ''}`}
           variante="contorno-oscuro"
-          className="h-[52px] w-full rounded text-[13px]"
+          className="min-h-14 w-full rounded text-sm"
         >
           Crear cuenta
         </Button>
-        <p className="text-center text-xs text-grafito">¿Aún no tienes cuenta? Regístrate gratis y reserva en menos pasos.</p>
+        <p className="text-center text-sm text-grafito">¿Aún no tienes cuenta? Regístrate gratis y reserva en menos pasos.</p>
       </form>
-      <p className="max-w-[600px] rounded border border-dashed border-linea px-4 py-3 text-center text-xs text-grafito">
+      <p className="max-w-[720px] rounded border border-dashed border-linea px-4 py-3 text-center text-sm text-grafito">
         <strong className="text-carbon">Cuenta de demostración:</strong> carlos.menalv@gmail.com · Ceniza2026
       </p>
-      <p className="text-sm text-grafito">
+      <p className="text-base text-grafito">
         <Link to="/" className="underline-offset-2 hover:text-carbon hover:underline">
           Volver al inicio
         </Link>

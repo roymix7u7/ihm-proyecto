@@ -6,7 +6,7 @@ import Eyebrow from '../../../compartido/ui/Eyebrow.jsx'
 
 function Fila({ etiqueta, valor }) {
   return (
-    <div className="flex items-start justify-between gap-4 text-[13px]">
+    <div className="flex items-start justify-between gap-4 text-sm">
       <dt className="text-grafito">{etiqueta}</dt>
       <dd className="text-right font-bold text-carbon">{valor}</dd>
     </div>
@@ -22,7 +22,7 @@ export default function ResumenMesa({ paso, sinGarantia = false }) {
     <section aria-label="Resumen de tu reserva" className="flex flex-col gap-6 border border-linea bg-white p-6 sm:p-8">
       <div className="flex flex-col gap-2">
         <Eyebrow>Resumen de tu reserva</Eyebrow>
-        <h2 className="font-serif text-[28px] text-carbon">Detalle de la Mesa</h2>
+        <h2 className="font-serif text-3xl text-carbon">Detalle de la Mesa</h2>
       </div>
       <hr className="border-linea" />
       <dl className="flex flex-col gap-4">
@@ -34,7 +34,7 @@ export default function ResumenMesa({ paso, sinGarantia = false }) {
       {paso === 3 && (
         <>
           <hr className="border-linea" />
-          <p className="text-center text-[13px] font-medium text-grafito">
+          <p className="text-center text-sm font-medium text-grafito">
             {ambiente ? (
               <>
                 Ambiente elegido: <strong className="text-carbon">{ambiente.nombre}</strong>
@@ -49,19 +49,19 @@ export default function ResumenMesa({ paso, sinGarantia = false }) {
         <>
           <hr className="border-linea" />
           <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-4 text-[13px]">
+            <div className="flex items-center justify-between gap-4 text-sm">
               <span className="text-grafito">Garantía de reserva por persona</span>
               <span className={`font-bold ${paso === 1 ? 'text-oro' : 'text-carbon'}`}>
                 {soles(parametros.garantia_por_persona)}
               </span>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-sm font-semibold text-carbon">Garantía total</span>
+              <span className="text-base font-semibold text-carbon">Garantía total</span>
               <span className="font-serif text-2xl text-oro" aria-live="polite">
                 {soles(garantiaTotal)}
               </span>
             </div>
-            <div className="text-[11px] leading-[1.4] text-grafito">
+            <div className="text-xs leading-[1.4] text-grafito">
               <p>
                 * Este monto pagado como garantía se descontará de forma íntegra de su cuenta final de consumo en el
                 restaurante.{paso === 1 && ' La garantía se actualiza por persona.'}

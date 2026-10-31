@@ -19,7 +19,7 @@ export default function Ambientes() {
     <>
       <section className="flex flex-col gap-5 px-5 pt-12 pb-10 md:px-10 lg:px-20 lg:pt-16">
         <Breadcrumb items={[{ label: 'Inicio', to: '/' }, { label: 'Nuestros Ambientes' }]} />
-        <h1 className="font-serif text-5xl text-carbon lg:text-[64px]">Nuestros Ambientes</h1>
+        <h1 className="font-serif text-5xl text-carbon lg:text-7xl">Nuestros Ambientes</h1>
       </section>
 
       <section className="flex flex-col gap-12 px-5 pb-16 md:px-10 lg:gap-20 lg:px-20 lg:pb-[100px]">
@@ -36,29 +36,29 @@ export default function Ambientes() {
               <div className="flex flex-1 flex-col gap-6">
                 <div className="flex flex-col gap-2">
                   <Eyebrow>Ambiente {i + 1}</Eyebrow>
-                  <h2 className="font-serif text-4xl text-carbon lg:text-[44px]">{ambiente.nombre}</h2>
+                  <h2 className="font-serif text-4xl text-carbon lg:text-5xl">{ambiente.nombre}</h2>
                 </div>
-                <p className="text-[15px] leading-[1.7] text-grafito">{ambiente.descripcion}</p>
+                <p className="text-base leading-[1.7] text-grafito">{ambiente.descripcion}</p>
                 <div className="flex flex-wrap gap-x-10 gap-y-4 xl:flex-nowrap">
                   <Dato etiqueta="Atmósfera">
-                    <p className="text-sm text-carbon">{ambiente.atmosfera}</p>
+                    <p className="text-base text-carbon">{ambiente.atmosfera}</p>
                   </Dato>
                   <Dato etiqueta="Tipo de espacio">
-                    <p className="text-sm text-carbon">{ambiente.tipo_espacio}</p>
+                    <p className="text-base text-carbon">{ambiente.tipo_espacio}</p>
                   </Dato>
                   <Dato etiqueta="Capacidad">
-                    <p className="text-sm text-carbon">Máximo {ambiente.aforo_maximo} personas</p>
-                    <p className="max-w-[212px] text-[13px] font-extralight text-carbon">
+                    <p className="text-base text-carbon">Máximo {ambiente.aforo_maximo} personas</p>
+                    <p className="max-w-[212px] text-sm font-extralight text-carbon">
                       Sujeto a disponibilidad según fecha y horario*
                     </p>
                   </Dato>
                 </div>
                 <div className="flex flex-wrap gap-4 pt-3">
-                  <Button to={`/reservar?ambiente=${ambiente.slug}`} className="gap-2 px-6 py-3.5 text-[11px]">
+                  <Button to={`/reservar?ambiente=${ambiente.slug}`} className="gap-2 px-6 py-3.5 text-xs">
                     Reservar mesa
                     <img src={iconoFlecha} alt="" width="10" height="10" />
                   </Button>
-                  <Button to={`/ambientes/${ambiente.slug}`} variante="contorno-oscuro" className="px-6 py-3.5 text-[11px]">
+                  <Button to={`/ambientes/${ambiente.slug}`} variante="contorno-oscuro" className="px-6 py-3.5 text-xs">
                     Ver detalles
                   </Button>
                 </div>

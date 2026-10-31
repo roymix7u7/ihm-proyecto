@@ -27,6 +27,8 @@ npm install
 
 El último comando descarga todo lo que el proyecto necesita. Tarda uno o dos minutos, ten paciencia ☕
 
+> 📦 **¿Sin Git?** También puedes entrar a [github.com/roymix7u7/ihm-proyecto](https://github.com/roymix7u7/ihm-proyecto), pulsar el botón verde **Code → Download ZIP**, descomprimirlo, abrir una terminal dentro de esa carpeta y correr `npm install`. Eso sí: así no podrás subir cambios ni traer los de los demás.
+
 ## Ver la página
 
 Cada vez que quieras abrirla:
@@ -48,6 +50,9 @@ Todo funciona sin base de datos: lo que hagas se guarda en tu navegador.
 - **Cuenta para entrar:** `carlos.menalv@gmail.com` · contraseña `Ceniza2026` (o crea la tuya en "Crear cuenta").
 - **Pago aprobado:** usa la tarjeta `4111 1111 1111 1111`, cualquier fecha futura y cualquier CVV.
 - **Pago rechazado:** usa la tarjeta `4000 0000 0000 0002`, o el código `000000` en Yape/Plin.
+- **Comprobante en PDF:** después de pagar, o desde *Mi Reserva*, pulsa "Descargar comprobante".
+- **Registro:** puedes elegir DNI (8 dígitos), Carnet de extranjería (9 dígitos) o Pasaporte (6 a 12 letras o números).
+- **Accesibilidad:** el ícono de la persona en la barra de arriba abre el panel para agrandar o achicar la página (de 90 % a 200 %), igual que el zoom del navegador.
 - **Empezar de cero:** abre las herramientas del navegador (`F12`) → pestaña *Application* → *Local storage* → borra todo y recarga.
 
 ## Antes de ponerte a trabajar
@@ -100,10 +105,22 @@ src/
 ├── compartido/       Piezas que usan varias pantallas
 │   ├── layout/         Navbar, Footer y página 404
 │   ├── ui/             Botones, modales, breadcrumb…
-│   └── formularios/    Campos y reglas de validación
+│   ├── formularios/    Campos, desplegables y reglas de validación
+│   └── accesibilidad/  Panel para cambiar el tamaño de la página
 │
 └── assets/           Imágenes e íconos exportados de Figma
 ```
+
+---
+
+## Reglas para programar
+
+Para que todo se vea igual y el panel de accesibilidad siga funcionando:
+
+- **Colores y letras:** usa los del Figma que están en `src/index.css` (`bg-crema`, `text-carbon`, `text-oro`, `font-serif`…), no códigos de color sueltos.
+- **Tamaños de texto:** usa `text-xs`, `text-sm`, `text-base`, `text-lg`… El texto normal (`text-base`) mide 22 px porque la página la visitarán personas mayores. No uses tamaños en px como `text-[13px]`.
+- **Responsive:** usa `sm:`, `md:`, `lg:` y `xl:` como siempre. No uses `min-[800px]:` ni `max-[800px]:`, porque esos no responden al zoom del panel de accesibilidad.
+- **Antes de subir**, revisa que no haya errores con `npm run lint` y que la página se vea bien en celular (390 px de ancho, sin scroll hacia los lados).
 
 ---
 

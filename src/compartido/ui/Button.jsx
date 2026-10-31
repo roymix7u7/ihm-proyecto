@@ -14,7 +14,7 @@ const variantes = {
 // twMerge hace que las clases de `className` reemplacen a las base cuando chocan.
 export default function Button({ variante = 'oro', to, type = 'button', className = '', children, ...props }) {
   const clases = twMerge(
-    'inline-flex items-center justify-center gap-2.5 text-xs font-bold uppercase whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oro disabled:cursor-not-allowed disabled:opacity-50',
+    'inline-flex items-center justify-center gap-2.5 text-sm font-bold uppercase whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oro disabled:cursor-not-allowed disabled:opacity-50',
     variantes[variante],
     className,
   )

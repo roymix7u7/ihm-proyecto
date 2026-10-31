@@ -75,26 +75,30 @@ export default function EditarPerfil() {
         </Campo>
         <Campo id="telefono" etiqueta="Teléfono celular" obligatorio error={errores.telefono}>
           <div className="relative">
-            <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm text-grafito/60">+51</span>
+            <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-base text-grafito/60">+51</span>
             <input
               {...props('telefono')}
               onChange={(e) => cambiar('telefono', v.mascaraTelefono(e.target.value))}
               inputMode="numeric"
               autoComplete="tel-national"
-              className={`${claseEntrada} pl-12`}
+              className={`${claseEntrada} pl-[4.25rem]`}
             />
           </div>
         </Campo>
-        <Campo id="dni" etiqueta="DNI" ayuda="El DNI no se puede modificar. Escríbenos a reservas@ceniza.pe si necesitas corregirlo.">
+        <Campo
+          id="dni"
+          etiqueta={v.etiquetaDocumento(usuario.tipo_documento)}
+          ayuda="El documento no se puede modificar. Escríbenos a reservas@ceniza.pe si necesitas corregirlo."
+        >
           <input id="dni" value={usuario.dni} disabled className={claseEntrada} />
         </Campo>
         <AvisoValidacion>{errorGeneral || (hayErrores && 'Revisa los campos marcados para guardar los cambios.')}</AvisoValidacion>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Button type="submit" variante="oscuro" disabled={cargando} className="h-[52px] rounded text-[13px]">
+          <Button type="submit" variante="oscuro" disabled={cargando} className="min-h-14 rounded text-sm">
             <Save size={15} aria-hidden="true" />
             {cargando ? 'Guardando…' : 'Guardar cambios'}
           </Button>
-          <Button to="/perfil" variante="contorno-oscuro" className="h-[52px] rounded text-[13px]">
+          <Button to="/perfil" variante="contorno-oscuro" className="min-h-14 rounded text-sm">
             <X size={15} aria-hidden="true" />
             Cancelar
           </Button>

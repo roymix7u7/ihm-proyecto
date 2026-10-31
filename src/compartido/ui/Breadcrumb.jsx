@@ -6,7 +6,7 @@ import iconoChevron from '../../assets/icons/chevron-right.svg'
 export default function Breadcrumb({ items, className = '' }) {
   return (
     <nav aria-label="Ruta de navegación" className={className}>
-      <ol className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase">
+      <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase">
         {items.map((item, i) => {
           const esUltimo = i === items.length - 1
           return (

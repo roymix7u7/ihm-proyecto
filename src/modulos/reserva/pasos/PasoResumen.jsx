@@ -15,7 +15,7 @@ function BotonEditar({ onClick, que }) {
     <button
       type="button"
       onClick={onClick}
-      className="shrink-0 rounded border border-oro px-3 py-2 text-[11px] font-bold uppercase text-oro transition-colors hover:bg-oro hover:text-white"
+      className="shrink-0 rounded border border-oro px-3 py-2 text-xs font-bold uppercase text-oro transition-colors hover:bg-oro hover:text-white"
     >
       Editar<span className="sr-only"> {que}</span>
     </button>
@@ -37,7 +37,7 @@ export default function PasoResumen() {
           <img src={ambiente.imagen_portada} alt="" className="h-[70px] w-[100px] shrink-0 rounded object-cover" />
           <div className="flex flex-col gap-1">
             <Eyebrow>Ambiente</Eyebrow>
-            <p className="font-serif text-[22px] text-carbon">{ambiente.nombre}</p>
+            <p className="font-serif text-xl text-carbon">{ambiente.nombre}</p>
           </div>
         </div>
       ),
@@ -58,7 +58,7 @@ export default function PasoResumen() {
       contenido: (
         <div className="flex flex-col gap-1.5">
           <Eyebrow>Fecha y hora</Eyebrow>
-          <p className="text-[15px] text-carbon">
+          <p className="text-base text-carbon">
             {fechaLarga(borrador.fecha)} · {borrador.hora} Hrs
           </p>
         </div>
@@ -70,12 +70,12 @@ export default function PasoResumen() {
       contenido: (
         <div className="flex min-w-0 flex-col gap-1.5">
           <Eyebrow>Datos</Eyebrow>
-          <p className="text-[15px] text-carbon">
+          <p className="text-base text-carbon">
             {datos.nombre} • +51 {mascaraTelefono(datos.telefono)}
           </p>
-          <p className="text-[13px] break-all text-grafito">{datos.correo}</p>
+          <p className="text-sm break-all text-grafito">{datos.correo}</p>
           {datos.comentarios.trim() && (
-            <p className="text-[13px] text-grafito">
+            <p className="text-sm text-grafito">
               <span className="font-semibold">Solicitud especial:</span> {datos.comentarios}
             </p>
           )}
@@ -88,8 +88,8 @@ export default function PasoResumen() {
     <CheckoutLayout paso={5} titulo="Revisa tu reserva" conPanel={false}>
       <section className="flex flex-col gap-8 rounded-xl border border-linea bg-white p-6 sm:p-12">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-serif text-[28px] text-carbon sm:text-[32px]">Resumen de tu reserva</h2>
-          <Eyebrow className="text-xs">Ceniza Reservas</Eyebrow>
+          <h2 className="font-serif text-3xl text-carbon sm:text-4xl">Resumen de tu reserva</h2>
+          <Eyebrow className="text-sm">Ceniza Reservas</Eyebrow>
         </div>
         <hr className="border-linea" />
         <div className="flex flex-col">
@@ -105,14 +105,14 @@ export default function PasoResumen() {
         </div>
         <hr className="border-linea" />
         <div className="flex flex-col gap-2 rounded-lg border border-linea bg-crema p-6">
-          <Eyebrow className="text-xs">Monto total de garantía a pagar</Eyebrow>
+          <Eyebrow className="text-sm">Monto total de garantía a pagar</Eyebrow>
           <div className="flex flex-wrap items-end justify-between gap-2">
-            <p className="text-sm text-grafito">
+            <p className="text-base text-grafito">
               {personasTexto(borrador.personas)} × {soles(parametros.garantia_por_persona)}
             </p>
-            <p className="font-serif text-[32px] leading-none text-oro">{soles(garantiaTotal)}</p>
+            <p className="font-serif text-4xl leading-none text-oro">{soles(garantiaTotal)}</p>
           </div>
-          <p className="text-[11px] leading-[1.4] text-grafito">
+          <p className="text-xs leading-[1.4] text-grafito">
             * Este monto en adelanto se descontará de forma íntegra de tu cuenta final de consumo en el restaurante.
           </p>
         </div>

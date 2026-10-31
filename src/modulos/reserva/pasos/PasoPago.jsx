@@ -52,9 +52,9 @@ function BannerRechazo({ motivo, refBanner }) {
         </span>
         <div className="flex flex-col gap-1.5">
           <p className="font-serif text-2xl text-error">No pudimos procesar tu pago</p>
-          <p className="text-sm text-grafito">
+          <p className="text-base text-grafito">
             Verifica los datos de tu método de pago o intenta con otro método.
-            {motivo && <span className="block text-xs">Motivo: {motivo}</span>}
+            {motivo && <span className="block text-sm">Motivo: {motivo}</span>}
           </p>
         </div>
       </div>
@@ -62,7 +62,7 @@ function BannerRechazo({ motivo, refBanner }) {
         {soluciones.map((s) => (
           <div key={s.titulo} className="flex flex-col gap-2 rounded-lg border border-linea bg-white p-4">
             <Eyebrow>{s.titulo}</Eyebrow>
-            <p className="text-sm leading-[1.4] text-grafito">{s.texto}</p>
+            <p className="text-base leading-[1.4] text-grafito">{s.texto}</p>
           </div>
         ))}
       </div>
@@ -135,7 +135,7 @@ export default function PasoPago() {
       {rechazado ? (
         <>
           <div className="flex flex-col gap-5 rounded-lg border border-linea bg-white p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase text-grafito">Método usado: {nombreMetodo}</p>
+            <p className="text-sm font-semibold uppercase text-grafito">Método usado: {nombreMetodo}</p>
             {metodo === 'tarjeta' ? (
               <>
                 <DatoFijo etiqueta="Número de tarjeta" valor={`${digitosTarjeta.slice(0, 4)} •••• •••• ${digitosTarjeta.slice(-4)}`} />
@@ -152,10 +152,10 @@ export default function PasoPago() {
             )}
           </div>
           <div className="flex flex-col gap-4 sm:flex-row">
-            <Button variante="oscuro" onClick={reintentar} className="flex-1 rounded px-8 py-4 text-[13px]">
+            <Button variante="oscuro" onClick={reintentar} className="flex-1 rounded px-8 py-4 text-sm">
               Reintentar
             </Button>
-            <Button variante="contorno-oscuro" onClick={cambiarMetodo} className="flex-1 rounded px-8 py-4 text-[13px]">
+            <Button variante="contorno-oscuro" onClick={cambiarMetodo} className="flex-1 rounded px-8 py-4 text-sm">
               Cambiar método
             </Button>
           </div>
@@ -163,14 +163,14 @@ export default function PasoPago() {
       ) : (
         <form onSubmit={pagar} noValidate className="flex flex-col gap-10">
           <div className="flex flex-col gap-3 rounded-lg border border-linea bg-white p-6">
-            <p className="text-sm font-bold text-carbon">Resumen del adelanto</p>
+            <p className="text-base font-bold text-carbon">Resumen del adelanto</p>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <p className="text-[15px] text-grafito">
+              <p className="text-base text-grafito">
                 {personasTexto(borrador.personas)} × {soles(parametros.garantia_por_persona)} por persona
               </p>
-              <p className="font-serif text-[22px] text-oro">{soles(garantiaTotal)}</p>
+              <p className="font-serif text-xl text-oro">{soles(garantiaTotal)}</p>
             </div>
-            <p className="text-[13px] leading-normal text-grafito">
+            <p className="text-sm leading-normal text-grafito">
               Realiza un adelanto de S/ {parametros.garantia_por_persona} por persona para asegurar tu reserva. El monto
               será considerado posteriormente como parte de tu consumo.
             </p>
@@ -178,8 +178,8 @@ export default function PasoPago() {
 
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <Eyebrow className="text-xs">Método de pago</Eyebrow>
-              <p className="text-[11px] text-grafito">🔒 Pago seguro</p>
+              <Eyebrow className="text-sm">Método de pago</Eyebrow>
+              <p className="text-xs text-grafito">🔒 Pago seguro</p>
             </div>
             <div ref={refMetodos} role="radiogroup" aria-label="Método de pago" className="grid gap-4 sm:grid-cols-[1.6fr_1fr_1fr]">
               {metodos.map((m) => {
@@ -191,7 +191,7 @@ export default function PasoPago() {
                     role="radio"
                     aria-checked={activo}
                     onClick={() => setMetodo(m.clave)}
-                    className={`flex items-center gap-3 rounded px-6 py-4 text-left text-sm transition-colors ${
+                    className={`flex items-center gap-3 rounded px-6 py-4 text-left text-base transition-colors ${
                       activo
                         ? 'border-[1.5px] border-oro bg-oro font-semibold text-white'
                         : 'border border-linea bg-white text-grafito hover:border-oro'
@@ -267,14 +267,14 @@ export default function PasoPago() {
                 </>
               ) : (
                 <>
-                  <p className="text-sm text-grafito">
+                  <p className="text-base text-grafito">
                     Abre tu app <strong className="text-carbon">{nombreMetodo}</strong>, busca la opción “Código de
                     aprobación” y escribe aquí los 6 dígitos que aparecen.
                   </p>
                   <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
                     <Campo id="celular" etiqueta={`Celular afiliado a ${nombreMetodo}`} error={billetera.errores.celular}>
                       <div className="relative">
-                        <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm text-grafito/60">
+                        <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-base text-grafito/60">
                           +51
                         </span>
                         <input
@@ -282,7 +282,7 @@ export default function PasoPago() {
                           onChange={(e) => billetera.cambiar('celular', v.mascaraTelefono(e.target.value))}
                           inputMode="numeric"
                           autoComplete="tel-national"
-                          className={`${claseEntrada} pl-12`}
+                          className={`${claseEntrada} pl-[4.25rem]`}
                         />
                       </div>
                     </Campo>
@@ -304,19 +304,19 @@ export default function PasoPago() {
 
           <div className="flex flex-col gap-3">
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:gap-5">
-              <Button variante="contorno-oscuro" onClick={() => navigate('/reservar/resumen')} className="rounded px-8 py-4 text-[13px]">
+              <Button variante="contorno-oscuro" onClick={() => navigate('/reservar/resumen')} className="rounded px-8 py-4 text-sm">
                 Atrás
               </Button>
-              <Button type="submit" variante="oscuro" className="rounded px-10 py-4 text-[13px]">
+              <Button type="submit" variante="oscuro" className="rounded px-10 py-4 text-sm">
                 Pagar {soles(garantiaTotal)}
               </Button>
             </div>
-            <p className="text-[13px] leading-normal text-grafito opacity-80">
+            <p className="text-sm leading-normal text-grafito opacity-80">
               Completa y valida todos los datos de pago para continuar
             </p>
           </div>
 
-          <aside className="rounded border border-dashed border-linea p-4 text-xs leading-relaxed text-grafito">
+          <aside className="rounded border border-dashed border-linea p-4 text-sm leading-relaxed text-grafito">
             <strong className="text-carbon">Modo demostración:</strong> ningún cobro es real. Cualquier tarjeta válida (por
             ejemplo 4111 1111 1111 1111) aprueba el pago. Para ver un pago rechazado usa la tarjeta 4000 0000 0000 0002, o
             el código 000000 en Yape/Plin.
@@ -330,7 +330,7 @@ export default function PasoPago() {
         titulo="Procesando tu pago..."
         icono={<img src={iconoSpinner} alt="" width="80" height="80" className="animate-spin" />}
       >
-        <p className="text-center text-sm text-grafito" aria-live="polite">
+        <p className="text-center text-base text-grafito" aria-live="polite">
           <span className="font-semibold">Esto puede tardar unos segundos.</span>
           <br />
           No cierres ni actualices esta página.
@@ -343,8 +343,8 @@ export default function PasoPago() {
 function DatoFijo({ etiqueta, valor }) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs font-semibold uppercase text-carbon">{etiqueta}</p>
-      <p className="rounded border border-linea bg-white px-4 py-3.5 text-sm text-grafito">{valor}</p>
+      <p className="text-sm font-semibold uppercase text-carbon">{etiqueta}</p>
+      <p className="rounded border border-linea bg-white px-4 py-3.5 text-base text-grafito">{valor}</p>
     </div>
   )
 }

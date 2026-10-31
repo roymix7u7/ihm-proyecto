@@ -45,13 +45,13 @@ export default function CheckoutLayout({
           <div className="flex flex-col gap-3">
             <Eyebrow>Paso {paso} de 7</Eyebrow>
             <h1 className="font-serif text-4xl text-carbon lg:text-5xl">{titulo}</h1>
-            {descripcion && <p className="text-sm leading-normal text-grafito">{descripcion}</p>}
+            {descripcion && <p className="text-base leading-normal text-grafito">{descripcion}</p>}
             <Temporizador compacto className="lg:hidden" />
           </div>
           {children}
         </div>
         {conPanel && (
-          <aside className="flex w-full shrink-0 flex-col gap-10 lg:sticky lg:top-[114px] lg:w-[400px]">
+          <aside className="flex w-full shrink-0 flex-col gap-10 lg:sticky lg:top-[114px] lg:w-[440px]">
             <ResumenMesa paso={paso} sinGarantia={sinGarantia} />
             <Temporizador className="hidden lg:flex" />
           </aside>
@@ -59,7 +59,7 @@ export default function CheckoutLayout({
       </div>
 
       <Modal abierto={agotado} onCerrar={volverAlInicio} titulo="Tu tiempo se agotó">
-        <p className="text-center text-sm text-grafito">
+        <p className="text-center text-base text-grafito">
           Guardamos tu selección durante 10 minutos para que nadie más tome tu mesa. Puedes empezar de nuevo cuando
           quieras: solo te tomará un momento.
         </p>
