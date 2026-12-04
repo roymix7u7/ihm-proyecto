@@ -1,11 +1,17 @@
 import { Eye, EyeOff } from 'lucide-react'
+import { twMerge } from 'tailwind-merge'
 import { claseEntrada } from './Campo.jsx'
 
 // Campo de contraseña con botón de "ojo" para mostrar u ocultar el texto.
-export default function EntradaContrasena({ visible, onAlternar, ...props }) {
+// `valido` pinta el borde de verde cuando el valor ya cumple lo que se pide.
+export default function EntradaContrasena({ visible, onAlternar, valido, ...props }) {
   return (
     <div className="relative">
-      <input type={visible ? 'text' : 'password'} className={`${claseEntrada} pr-12`} {...props} />
+      <input
+        type={visible ? 'text' : 'password'}
+        className={twMerge(claseEntrada, 'pr-12', valido && 'border-exito focus:border-exito focus:ring-exito/30')}
+        {...props}
+      />
       <button
         type="button"
         onClick={onAlternar}

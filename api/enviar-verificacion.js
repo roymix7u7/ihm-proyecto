@@ -1,4 +1,5 @@
 import { enviarCorreoVerificacion, smtpConfigurado } from './_lib/correo.js'
+import { urlBase } from './_lib/url.js'
 import { correoValido, generarCodigo, normalizarCorreo } from './_lib/verificacion.js'
 
 // POST /api/enviar-verificacion  { correo, nombre }  →  { token, expira }
@@ -10,8 +11,7 @@ export default async function handler(req, res) {
   if (!correoValido(correo)) return res.status(400).json({ error: 'El correo no es válido.' })
 
   const { codigo, expira, token } = generarCodigo(correo)
-  const base = process.env.APP_URL ?? `https://${req.headers['x-forwarded-host'] ?? req.headers.host}`
-  const enlace = `${base.replace(/\/$/, '')}/verificar-correo?correo=${encodeURIComponent(correo)}&codigo=${codigo}`
+  const enlace = `${urlBase(req)}/verificar-correo?correo=${encodeURIComponent(correo)}&codigo=${codigo}`
 
   if (!smtpConfigurado()) {
     if (process.env.VERCEL) {

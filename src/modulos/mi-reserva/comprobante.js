@@ -9,9 +9,11 @@ const CREMA = [250, 248, 245]
 const EXITO = [78, 124, 89]
 const ERROR = [168, 56, 42]
 
-// Genera el comprobante de garantía en PDF (A4) y lo descarga en el navegador.
+// Genera el comprobante de garantía en PDF (A4). Lo usan el navegador (descarga) y la función
+// serverless que lo adjunta al correo de confirmación (api/enviar-confirmacion.js), por eso no
+// debe usar nada exclusivo del navegador.
 // jsPDF se carga recién al pedir el comprobante para no pesar en la carga inicial.
-export async function descargarComprobante(reserva) {
+export async function crearComprobante(reserva) {
   const { jsPDF } = await import('jspdf')
   const doc = new jsPDF({ unit: 'mm', format: 'a4' })
   const ancho = doc.internal.pageSize.getWidth()
@@ -46,7 +48,7 @@ export async function descargarComprobante(reserva) {
   doc.setTextColor(...CREMA)
   doc.text('COMPROBANTE DE GARANTÍA', ancho - margen, 25, { align: 'right' })
   doc.setFont('helvetica', 'normal')
-  doc.text(`Emitido el ${new Date().toLocaleDateString('es-PE')}`, ancho - margen, 33, { align: 'right' })
+  doc.text(`Emitido el ${new Date().toLocaleDateString('es-PE', { timeZone: 'America/Lima' })}`, ancho - margen, 33, { align: 'right' })
 
   // Estado de la reserva.
   let y = 62
@@ -114,5 +116,10 @@ export async function descargarComprobante(reserva) {
   doc.setTextColor(...ORO)
   doc.text('Documento generado en modo demostración.', ancho / 2, alto - 12, { align: 'center' })
 
+  return doc
+}
+
+export async function descargarComprobante(reserva) {
+  const doc = await crearComprobante(reserva)
   doc.save(`comprobante-${reserva.codigo_reserva}.pdf`)
 }

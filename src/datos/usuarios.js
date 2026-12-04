@@ -1,4 +1,5 @@
 import { limpiarDocumento, soloDigitos } from '../compartido/formularios/validaciones.js'
+import { llamarApi } from './api.js'
 import { esperar, guardar, leer, siguienteId } from './bd.js'
 
 function sinPassword(usuario) {
@@ -11,22 +12,6 @@ function sinPassword(usuario) {
 const estaVerificado = (usuario) => usuario.correo_verificado !== false
 
 const buscarPorCorreo = (bd, correo) => bd.usuarios.find((u) => u.correo.toLowerCase() === correo.trim().toLowerCase())
-
-async function llamarApi(ruta, cuerpo) {
-  let respuesta
-  try {
-    respuesta = await fetch(`/api/${ruta}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(cuerpo),
-    })
-  } catch {
-    throw new Error('No pudimos conectarnos con el servidor. Revisa tu conexión e inténtalo de nuevo.')
-  }
-  const datos = await respuesta.json().catch(() => ({}))
-  if (!respuesta.ok) throw new Error(datos.error ?? 'Ocurrió un error en el servidor. Inténtalo de nuevo.')
-  return datos
-}
 
 export async function iniciarSesion(correo, password) {
   await esperar()

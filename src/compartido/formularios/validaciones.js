@@ -49,10 +49,21 @@ export function documento(valor, tipo) {
   return ''
 }
 
+// Requisitos de la contraseña: los usa la validación y la lista que se marca mientras se escribe.
+export const REQUISITOS_CONTRASENA = [
+  { id: 'largo', texto: 'Al menos 8 caracteres', cumple: (valor) => valor.length >= 8 },
+  { id: 'letra', texto: 'Al menos una letra', cumple: (valor) => /\p{L}/u.test(valor) },
+  { id: 'numero', texto: 'Al menos un número', cumple: (valor) => /\d/.test(valor) },
+]
+
+export function requisitosCumplidos(valor) {
+  return REQUISITOS_CONTRASENA.every((r) => r.cumple(valor))
+}
+
 export function contrasena(valor) {
   if (!valor) return 'Ingresa una contraseña.'
   if (valor.length < 8) return 'La contraseña debe tener al menos 8 caracteres.'
-  if (!/[A-Za-z]/.test(valor) || !/\d/.test(valor)) return 'Combina letras y números.'
+  if (!requisitosCumplidos(valor)) return 'Combina letras y números.'
   return ''
 }
 

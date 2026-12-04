@@ -22,9 +22,20 @@ export default function useFormulario(inicial, reglas) {
       const nuevos = { ...valores, [campo]: valor }
       setValores(nuevos)
       // Si el campo ya mostraba error, se revalida mientras se escribe para quitarlo al corregir.
-      if (errores[campo] || intentoEnviar) {
-        const siguiente = { ...errores, [campo]: validarCampo(campo, nuevos) }
-        if (!siguiente[campo]) delete siguiente[campo]
+      // También los demás campos con error, porque algunas reglas dependen de otros campos
+      // (p. ej. "Confirmar contraseña" deja de fallar al corregir la contraseña). Los errores que
+      // vienen del servidor ("ya existe una cuenta…") no salen de las reglas y se conservan.
+      const revisar = new Set(
+        Object.keys(errores).filter((nombre) => nombre !== campo && errores[nombre] === validarCampo(nombre, valores)),
+      )
+      if (errores[campo] || intentoEnviar) revisar.add(campo)
+      if (revisar.size) {
+        const siguiente = { ...errores }
+        for (const nombre of revisar) {
+          const error = validarCampo(nombre, nuevos)
+          if (error) siguiente[nombre] = error
+          else delete siguiente[nombre]
+        }
         setErrores(siguiente)
       }
     },

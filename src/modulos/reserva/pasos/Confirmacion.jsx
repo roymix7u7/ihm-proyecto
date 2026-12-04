@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import iconoCheckLeyenda from '../../../assets/icons/check-leyenda.svg'
 import iconoCheckOro from '../../../assets/icons/check-oro.svg'
@@ -9,7 +9,7 @@ import Button from '../../../compartido/ui/Button.jsx'
 import Eyebrow from '../../../compartido/ui/Eyebrow.jsx'
 import useAuth from '../../cuenta/useAuth.js'
 import useReserva from '../useReserva.js'
-import { obtenerReserva } from '../../../datos/reservas.js'
+import { enviarConfirmacionReserva, obtenerReserva } from '../../../datos/reservas.js'
 import { descargarComprobante } from '../../mi-reserva/comprobante.js'
 import { fechaLarga, personasTexto, soles } from '../../../compartido/fechas.js'
 import { mascaraTelefono } from '../../../compartido/formularios/validaciones.js'
@@ -19,7 +19,9 @@ export default function Confirmacion() {
   const { codigo } = useParams()
   const { usuario } = useAuth()
   const { reiniciar } = useReserva()
+  // Se lee en cada render para reflejar si el correo se envió (también tras reenviarlo).
   const reserva = obtenerReserva(codigo, usuario.id)
+  const [envio, setEnvio] = useState({ estado: 'inicial' })
 
   // La reserva ya quedó registrada: se descarta el borrador y se detiene el temporizador.
   // Se hace aquí y no en el paso de pago porque la navegación de React Router es una transición
@@ -29,6 +31,18 @@ export default function Confirmacion() {
   }, [reiniciar])
 
   if (!reserva) return <Proximamente titulo="No encontramos esta reserva" etiqueta="Reserva no encontrada" />
+
+  const enviado = Boolean(reserva.comprobante?.enviado_correo)
+
+  async function reenviar() {
+    setEnvio({ estado: 'enviando' })
+    try {
+      await enviarConfirmacionReserva(reserva.codigo_reserva, usuario.id)
+      setEnvio({ estado: 'listo' })
+    } catch (error) {
+      setEnvio({ estado: 'error', mensaje: error.message })
+    }
+  }
 
   return (
     <>
@@ -86,15 +100,36 @@ export default function Confirmacion() {
           <div className="flex flex-col gap-2">
             <Eyebrow>Información del titular</Eyebrow>
             <p className="text-base font-semibold text-carbon">{reserva.contacto.nombre}</p>
-            <p className="text-sm break-all text-grafito">
-              {reserva.contacto.correo} • +51 {mascaraTelefono(reserva.contacto.telefono)}
+            <p className="text-sm text-grafito">
+              <span className="break-all">{reserva.contacto.correo}</span> •{' '}
+              <span className="whitespace-nowrap">+51 {mascaraTelefono(reserva.contacto.telefono)}</span>
             </p>
           </div>
           <hr className="border-linea" />
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="max-w-[380px] text-sm text-grafito">
-              Se ha enviado una copia detallada de tu confirmación de reserva y comprobante al correo proporcionado.
-            </p>
+            <div className="flex max-w-[420px] flex-col gap-2" aria-live="polite">
+              {envio.estado === 'error' ? (
+                <p className="text-sm text-error">{envio.mensaje}</p>
+              ) : enviado ? (
+                <p className="text-sm text-grafito">
+                  Te enviamos la confirmación y el comprobante en PDF a{' '}
+                  <strong className="break-all text-carbon">{reserva.contacto.correo}</strong>. Si no lo ves, revisa la
+                  carpeta de spam.
+                </p>
+              ) : (
+                <p className="text-sm text-grafito">
+                  No pudimos enviar el correo de confirmación. Puedes reenviarlo o descargar el comprobante aquí.
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={reenviar}
+                disabled={envio.estado === 'enviando'}
+                className="self-start text-sm font-semibold text-oro hover:underline disabled:opacity-60"
+              >
+                {envio.estado === 'enviando' ? 'Enviando…' : enviado ? '¿No te llegó? Reenviar correo' : 'Reenviar correo'}
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => descargarComprobante(reserva)}

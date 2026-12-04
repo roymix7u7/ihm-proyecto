@@ -6,6 +6,7 @@ import Button from '../../compartido/ui/Button.jsx'
 import Campo, { claseEntrada } from '../../compartido/formularios/Campo.jsx'
 import Casilla from '../../compartido/formularios/Casilla.jsx'
 import EntradaContrasena from '../../compartido/formularios/EntradaContrasena.jsx'
+import { CoincidenciaContrasena, RequisitosContrasena } from '../../compartido/formularios/IndicadoresContrasena.jsx'
 import Selector from '../../compartido/formularios/Selector.jsx'
 import useAuth from './useAuth.js'
 import useFormulario from '../../compartido/formularios/useFormulario.js'
@@ -44,10 +45,13 @@ export default function Registro() {
     }),
     [],
   )
-  const { valores, errores, intentoEnviar, cambiar, setErrores, setValores, validar, props } = useFormulario(
-    inicial,
-    reglas,
-  )
+  const { valores, errores, tocados, intentoEnviar, cambiar, setErrores, setValores, validar, props } =
+    useFormulario(inicial, reglas)
+  const contrasenaValida = v.requisitosCumplidos(valores.password)
+  const coinciden = Boolean(valores.confirmacion) && valores.confirmacion === valores.password
+  const confirmacionInvalida = valores.confirmacion
+    ? !coinciden && Boolean(tocados.confirmacion || intentoEnviar)
+    : Boolean(errores.confirmacion)
   const destino = destinoSeguro(params)
 
   if (usuario && !cargando) return <Navigate to={destino} replace />
@@ -142,26 +146,45 @@ export default function Registro() {
             />
           </div>
         </Campo>
-        <Campo
-          id="password"
-          etiqueta="Contraseña"
-          obligatorio
-          error={errores.password}
-          ayuda="Mínimo 8 caracteres, combinando letras y números."
-        >
+        {/* La lista de requisitos reemplaza al mensaje de error: muestra en rojo lo que falta. */}
+        <Campo id="password" etiqueta="Contraseña" obligatorio>
           <EntradaContrasena
             {...props('password')}
+            aria-invalid={errores.password ? true : undefined}
+            aria-describedby="password-requisitos"
+            valido={contrasenaValida}
             visible={verContrasena}
             onAlternar={() => setVerContrasena(!verContrasena)}
             autoComplete="new-password"
           />
+          <RequisitosContrasena
+            id="password-requisitos"
+            valor={valores.password}
+            mostrarFallos={Boolean(tocados.password || intentoEnviar)}
+          />
         </Campo>
-        <Campo id="confirmacion" etiqueta="Confirmar contraseña" obligatorio error={errores.confirmacion}>
+        {/* Con la confirmación vacía se usa el error normal ("Repite tu contraseña"); al escribir,
+            el indicador avisa en vivo si coincide. */}
+        <Campo
+          id="confirmacion"
+          etiqueta="Confirmar contraseña"
+          obligatorio
+          error={valores.confirmacion ? '' : errores.confirmacion}
+        >
           <EntradaContrasena
             {...props('confirmacion')}
+            aria-invalid={confirmacionInvalida ? true : undefined}
+            aria-describedby={valores.confirmacion ? 'confirmacion-estado' : props('confirmacion')['aria-describedby']}
+            valido={coinciden}
             visible={verContrasena}
             onAlternar={() => setVerContrasena(!verContrasena)}
             autoComplete="new-password"
+          />
+          <CoincidenciaContrasena
+            id="confirmacion-estado"
+            valor={valores.confirmacion}
+            original={valores.password}
+            mostrarFallos={Boolean(tocados.confirmacion || intentoEnviar)}
           />
         </Campo>
         <div className="flex flex-wrap items-center justify-between gap-3">

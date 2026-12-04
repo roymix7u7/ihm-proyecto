@@ -2,6 +2,7 @@ import { CODIGO_BILLETERA_RECHAZADO, metodosPago, parametros, TARJETA_RECHAZADA 
 import { soloDigitos } from '../compartido/formularios/validaciones.js'
 import { esperar, guardar, leer, siguienteId } from './bd.js'
 import { disponibilidadAmbientes } from './disponibilidad.js'
+import { enviarConfirmacionReserva } from './reservas.js'
 
 function nuevoCodigo(bd) {
   bd.secuencia += 1
@@ -92,10 +93,16 @@ export async function pagarReserva(borrador, usuario, metodo, datosPago) {
     id: siguienteId(bd.comprobantes),
     pagos_id: pago.id,
     numero: `B001-${String(bd.secuencia).padStart(8, '0')}`,
-    enviado_correo: true,
+    enviado_correo: false, // se marca al enviar el correo de confirmación
     archivo_path: null,
     created_at: ahora,
   })
   guardar(bd)
+  // El pago ya está aprobado: si el correo falla, la confirmación ofrece reenviarlo.
+  try {
+    await enviarConfirmacionReserva(reserva.codigo_reserva, usuario.id)
+  } catch {
+    // enviado_correo queda en false.
+  }
   return reserva
 }

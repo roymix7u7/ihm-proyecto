@@ -1,6 +1,7 @@
 import { ambientes } from './catalogos/ambientes.js'
 import { metodosPago } from './catalogos/restaurante.js'
 import { fechaHora } from '../compartido/fechas.js'
+import { llamarApi } from './api.js'
 import { esperar, guardar, leer } from './bd.js'
 import { disponibilidadAmbientes } from './disponibilidad.js'
 
@@ -19,6 +20,36 @@ export function obtenerReserva(codigo, usuarioId) {
   const bd = leer()
   const reserva = bd.reservas.find((r) => r.codigo_reserva === codigo && r.usuarios_id === usuarioId)
   return reserva ? detalle(bd, reserva) : null
+}
+
+// Envía al correo de contacto la confirmación con el comprobante en PDF adjunto (lo genera el
+// servidor) y anota en el comprobante si se pudo enviar. Lanza un error si falla.
+export async function enviarConfirmacionReserva(codigo, usuarioId) {
+  const reserva = obtenerReserva(codigo, usuarioId)
+  if (!reserva) throw new Error('No encontramos esta reserva.')
+  let enviado = false
+  try {
+    await llamarApi('enviar-confirmacion', {
+      codigo_reserva: reserva.codigo_reserva,
+      comprobante: reserva.comprobante?.numero,
+      ambiente: reserva.ambiente.nombre,
+      fecha: reserva.fecha,
+      hora: reserva.hora,
+      personas: reserva.numero_comensales,
+      nombre: reserva.contacto.nombre,
+      correo: reserva.contacto.correo,
+      metodo: reserva.metodoPago?.nombre,
+      monto: reserva.monto_garantia,
+    })
+    enviado = true
+  } finally {
+    const bd = leer()
+    const comprobante = bd.comprobantes.find((c) => c.id === reserva.comprobante?.id)
+    if (comprobante) {
+      comprobante.enviado_correo = enviado
+      guardar(bd)
+    }
+  }
 }
 
 export function reservasDeUsuario(usuarioId) {
