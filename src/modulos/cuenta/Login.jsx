@@ -10,8 +10,8 @@ import EntradaContrasena from '../../compartido/formularios/EntradaContrasena.js
 import Modal from '../../compartido/ui/Modal.jsx'
 import useAuth from './useAuth.js'
 import useFormulario from '../../compartido/formularios/useFormulario.js'
-import { solicitarRecuperacion } from '../../datos/usuarios.js'
-import { destinoSeguro } from './destinoSeguro.js'
+import { enviarCodigoVerificacion, solicitarRecuperacion } from '../../datos/usuarios.js'
+import { destinoSeguro, rutaVerificacion } from './destinoSeguro.js'
 import * as v from '../../compartido/formularios/validaciones.js'
 
 function ModalRecuperar({ abierto, onCerrar, correoInicial }) {
@@ -92,6 +92,18 @@ export default function Login() {
       await iniciarSesion(valores.correo, valores.password)
       navigate(destino, { replace: true })
     } catch (error) {
+      if (error.sinVerificar) {
+        let errorEnvio = ''
+        try {
+          await enviarCodigoVerificacion(valores.correo)
+        } catch (errorCorreo) {
+          errorEnvio = errorCorreo.message
+        }
+        navigate(rutaVerificacion(valores.correo.trim().toLowerCase(), destino), {
+          state: { errorEnvio, aviso: error.message },
+        })
+        return
+      }
       setErrorGeneral(error.message)
       setCargando(false)
     }

@@ -16,6 +16,7 @@ import EditarPerfil from './modulos/cuenta/EditarPerfil.jsx'
 import Login from './modulos/cuenta/Login.jsx'
 import Perfil from './modulos/cuenta/Perfil.jsx'
 import Registro from './modulos/cuenta/Registro.jsx'
+import VerificarCorreo from './modulos/cuenta/VerificarCorreo.jsx'
 import Home from './modulos/informacion/Home.jsx'
 import Menu from './modulos/informacion/Menu.jsx'
 import MiReserva from './modulos/mi-reserva/MiReserva.jsx'
@@ -63,6 +64,7 @@ export default function App() {
       <Route element={<MainLayout footerCompacto />}>
         <Route path="login" element={<Login />} />
         <Route path="registro" element={<Registro />} />
+        <Route path="verificar-correo" element={<VerificarCorreo />} />
         <Route path="perfil" element={conSesion(<Perfil />)} />
         <Route path="perfil/editar" element={conSesion(<EditarPerfil />)} />
       </Route>

@@ -53,7 +53,19 @@ Todo funciona sin base de datos: lo que hagas se guarda en tu navegador.
 - **Comprobante en PDF:** después de pagar, o desde *Mi Reserva*, pulsa "Descargar comprobante".
 - **Registro:** puedes elegir DNI (8 dígitos), Carnet de extranjería (9 dígitos) o Pasaporte (6 a 12 letras o números).
 - **Accesibilidad:** el ícono de la persona en la barra de arriba abre el panel para agrandar o achicar la página (de 90 % a 200 %), igual que el zoom del navegador.
+- **Verificación de correo:** al crear una cuenta te llega un código de 6 dígitos al correo y tienes que escribirlo para activarla. En tu computadora (`npm run dev`), si no configuraste el correo, el código aparece en la terminal donde corre la página.
 - **Empezar de cero:** abre las herramientas del navegador (`F12`) → pestaña *Application* → *Local storage* → borra todo y recarga.
+
+## Correos de verificación (opcional en local)
+
+Los correos se envían desde una cuenta de Gmail. Para que lleguen de verdad también en tu computadora, crea un archivo `.env.local` en la raíz del proyecto (no se sube a GitHub):
+
+```bash
+SMTP_USER=cuenta@gmail.com
+SMTP_PASS=abcd efgh ijkl mnop   # contraseña de aplicación de Google, no la contraseña normal
+```
+
+La contraseña de aplicación se crea en [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) (la cuenta necesita la verificación en dos pasos activada). En Vercel estas mismas variables, más `VERIFICACION_SECRETO`, están en *Settings → Environment Variables*.
 
 ## Antes de ponerte a trabajar
 

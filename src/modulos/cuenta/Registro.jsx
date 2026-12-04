@@ -9,7 +9,8 @@ import EntradaContrasena from '../../compartido/formularios/EntradaContrasena.js
 import Selector from '../../compartido/formularios/Selector.jsx'
 import useAuth from './useAuth.js'
 import useFormulario from '../../compartido/formularios/useFormulario.js'
-import { destinoSeguro } from './destinoSeguro.js'
+import { enviarCodigoVerificacion } from '../../datos/usuarios.js'
+import { destinoSeguro, rutaVerificacion } from './destinoSeguro.js'
 import * as v from '../../compartido/formularios/validaciones.js'
 
 const inicial = {
@@ -57,8 +58,15 @@ export default function Registro() {
     if (!validar()) return
     setCargando(true)
     try {
-      await registrar(valores)
-      navigate(destino, { replace: true })
+      const nuevo = await registrar(valores)
+      // La cuenta ya existe: si el correo falla, en la pantalla de verificación se puede reenviar.
+      let errorEnvio = ''
+      try {
+        await enviarCodigoVerificacion(nuevo.correo)
+      } catch (error) {
+        errorEnvio = error.message
+      }
+      navigate(rutaVerificacion(nuevo.correo, destino), { replace: true, state: { errorEnvio } })
     } catch (error) {
       setErrorGeneral(error.message)
       if (error.campos) setErrores(error.campos)

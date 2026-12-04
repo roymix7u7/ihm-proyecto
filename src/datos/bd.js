@@ -26,6 +26,7 @@ function semilla() {
         correo: 'carlos.menalv@gmail.com',
         password: 'Ceniza2026',
         telefono: '982752941',
+        correo_verificado: true,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       },

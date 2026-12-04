@@ -32,11 +32,14 @@ export default function AuthProvider({ children }) {
     return datos
   }, [])
 
-  const registrar = useCallback(async (datos) => {
-    const nuevo = await api.registrarUsuario(datos)
-    recordarSesion(nuevo.id)
-    setUsuario(nuevo)
-    return nuevo
+  // Crear la cuenta no inicia sesión: primero hay que verificar el correo (ver VerificarCorreo.jsx).
+  const registrar = useCallback((datos) => api.registrarUsuario(datos), [])
+
+  const verificarCorreo = useCallback(async (correo, codigo) => {
+    const verificado = await api.verificarCorreo(correo, codigo)
+    recordarSesion(verificado.id)
+    setUsuario(verificado)
+    return verificado
   }, [])
 
   const actualizarPerfil = useCallback(
@@ -54,8 +57,8 @@ export default function AuthProvider({ children }) {
   }, [])
 
   const valor = useMemo(
-    () => ({ usuario, iniciarSesion, registrar, actualizarPerfil, cerrarSesion }),
-    [usuario, iniciarSesion, registrar, actualizarPerfil, cerrarSesion],
+    () => ({ usuario, iniciarSesion, registrar, verificarCorreo, actualizarPerfil, cerrarSesion }),
+    [usuario, iniciarSesion, registrar, verificarCorreo, actualizarPerfil, cerrarSesion],
   )
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>
