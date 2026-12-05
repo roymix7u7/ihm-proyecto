@@ -7,7 +7,7 @@ import CheckoutLayout from '../CheckoutLayout.jsx'
 import Button from '../../../compartido/ui/Button.jsx'
 import Eyebrow from '../../../compartido/ui/Eyebrow.jsx'
 import useReserva from '../useReserva.js'
-import { disponibilidadAmbientes } from '../../../datos/disponibilidad.js'
+import { disponibilidadAmbientes, useOcupacion } from '../../../datos/disponibilidad.js'
 
 function Estado({ disponible }) {
   return disponible ? (
@@ -28,7 +28,12 @@ export default function PasoAmbiente() {
   const navigate = useNavigate()
   const { fecha, hora, personas, ambienteId, ambientePreferido } = borrador
 
-  const opciones = useMemo(() => disponibilidadAmbientes(fecha, hora, personas), [fecha, hora, personas])
+  const ocupacion = useOcupacion()
+  const opciones = useMemo(
+    () => disponibilidadAmbientes(fecha, hora, personas),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- ocupacion cambia cuando llegan las reservas reales
+    [fecha, hora, personas, ocupacion],
+  )
   const elegidoDisponible = opciones.some((o) => o.ambiente.id === ambienteId && o.disponible)
 
   // Si lo elegido dejó de estar disponible (cambió la fecha o las personas), se libera;

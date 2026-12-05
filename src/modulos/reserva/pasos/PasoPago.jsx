@@ -14,7 +14,7 @@ import { parametros } from '../../../datos/catalogos/restaurante.js'
 import useAuth from '../../cuenta/useAuth.js'
 import useFormulario from '../../../compartido/formularios/useFormulario.js'
 import useReserva from '../useReserva.js'
-import { pagarReserva } from '../../../datos/pagos.js'
+import { pagarReserva } from '../../../datos/reservas.js'
 import { personasTexto, soles } from '../../../compartido/fechas.js'
 import * as v from '../../../compartido/formularios/validaciones.js'
 
@@ -96,7 +96,7 @@ export default function PasoPago() {
     if (!formulario.validar()) return
     setEstado('procesando')
     try {
-      const reserva = await pagarReserva(borrador, usuario, metodo, formulario.valores)
+      const reserva = await pagarReserva(borrador, metodo, formulario.valores)
       // El borrador se limpia en la pantalla de confirmación (ver Confirmacion.jsx).
       navigate(`/reservar/confirmacion/${reserva.codigo_reserva}`, { replace: true })
     } catch (error) {

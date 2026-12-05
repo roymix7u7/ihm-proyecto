@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import iconoDescargar from '../../assets/icons/descargar.svg'
 import iconoFlechaIzquierda from '../../assets/icons/flecha-izquierda.svg'
@@ -9,8 +9,8 @@ import ModalEditar from './ModalEditar.jsx'
 import AvisoValidacion from '../../compartido/formularios/AvisoValidacion.jsx'
 import Breadcrumb from '../../compartido/ui/Breadcrumb.jsx'
 import Button from '../../compartido/ui/Button.jsx'
+import Cargando from '../../compartido/ui/Cargando.jsx'
 import Eyebrow from '../../compartido/ui/Eyebrow.jsx'
-import useAuth from '../cuenta/useAuth.js'
 import { cancelarReserva, esFutura, reprogramarReserva, reservasDeUsuario } from '../../datos/reservas.js'
 import { descargarComprobante } from './comprobante.js'
 import { fechaCorta, fechaLargaConComa, soles } from '../../compartido/fechas.js'
@@ -47,19 +47,46 @@ const claseAccion =
 
 export default function MiReserva() {
   const { codigo } = useParams()
-  const { usuario } = useAuth()
   const navigate = useNavigate()
-  const [reservas, setReservas] = useState(() => reservasDeUsuario(usuario.id))
+  const [reservas, setReservas] = useState(null) // null mientras se cargan de la base de datos
+  const [errorCarga, setErrorCarga] = useState('')
   const [modal, setModal] = useState(null) // 'editar' | 'cancelar'
   const [mensaje, setMensaje] = useState('')
+
+  const cargar = useCallback(
+    () =>
+      reservasDeUsuario()
+        .then((lista) => {
+          setReservas(lista)
+          setErrorCarga('')
+        })
+        .catch((error) => setErrorCarga(error.message)),
+    [],
+  )
+
+  useEffect(() => {
+    cargar()
+  }, [cargar])
+
+  if (!reservas) {
+    if (!errorCarga) return <Cargando texto="Cargando tus reservas…" />
+    return (
+      <section className="flex flex-col items-center gap-6 px-5 py-32 text-center">
+        <p className="max-w-[480px] text-base text-error">{errorCarga}</p>
+        <Button onClick={cargar} variante="oscuro" className="rounded px-8 py-4 text-sm">
+          Reintentar
+        </Button>
+      </section>
+    )
+  }
 
   const reserva = elegirReserva(reservas, codigo)
   const estado = reserva && estadoVisible(reserva)
   const editable = estado === 'confirmada'
 
   async function cancelar() {
-    const actualizada = await cancelarReserva(reserva.id, usuario.id)
-    setReservas(reservasDeUsuario(usuario.id))
+    const actualizada = await cancelarReserva(reserva.id)
+    await cargar()
     setModal(null)
     setMensaje(
       `Tu reserva ${actualizada.codigo_reserva} fue cancelada. ${
@@ -71,8 +98,8 @@ export default function MiReserva() {
   }
 
   async function reprogramar(cambios) {
-    await reprogramarReserva(reserva.id, usuario.id, cambios)
-    setReservas(reservasDeUsuario(usuario.id))
+    await reprogramarReserva(reserva.id, cambios)
+    await cargar()
     setModal(null)
     setMensaje(`Listo, guardamos los cambios. Te esperamos el ${fechaLargaConComa(cambios.fecha)} a las ${cambios.hora} hrs.`)
   }

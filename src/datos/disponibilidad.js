@@ -1,97 +1,70 @@
+import { useEffect, useState } from 'react'
 import { ambientes } from './catalogos/ambientes.js'
-import { horariosAtencion, parametros } from './catalogos/restaurante.js'
-import { aTexto, deTexto, hoy, sumarDias } from '../compartido/fechas.js'
-import { leer } from './bd.js'
+import { aTexto } from '../compartido/fechas.js'
+import * as base from '../compartido/disponibilidadBase.js'
+import { pedir } from './api.js'
 
-// Equivale a la tabla `disponibilidades` del modelo de BD.
+// Disponibilidad en el navegador: la lógica está en compartido/disponibilidadBase.js y las
+// reservas confirmadas de los próximos días se piden al servidor y se guardan en memoria.
+// Mientras no llegan, se calcula solo con la ocupación simulada; al pagar, el servidor
+// vuelve a comprobar el espacio con los datos reales, así que nunca se sobrevende.
 
-// Número pseudoaleatorio estable a partir de un texto: la misma fecha y hora siempre
-// dan la misma ocupación, así la simulación es coherente entre pantallas.
-function hash(texto) {
-  let h = 2166136261
-  for (let i = 0; i < texto.length; i++) {
-    h ^= texto.charCodeAt(i)
-    h = Math.imul(h, 16777619)
-  }
-  return (h >>> 0) / 4294967295
+let reservas = []
+let carga = null
+let cargadaEn = 0
+const suscriptores = new Set()
+const VIGENCIA_MS = 30_000
+
+function contexto() {
+  return { ambientes, reservas }
 }
 
-export function turnosDelDia(textoFecha) {
-  const dia = deTexto(textoFecha).getDay()
-  return horariosAtencion.filter((h) => h.es_activo && h.dia_semana === dia).flatMap((h) => h.turnos)
+export function cargarOcupacion() {
+  if (carga || Date.now() - cargadaEn < VIGENCIA_MS) return carga ?? Promise.resolve()
+  const { minima, maxima } = base.rangoFechas()
+  carga = pedir('ocupacion', { desde: aTexto(minima), hasta: aTexto(maxima) })
+    .then((respuesta) => {
+      reservas = respuesta.reservas
+      cargadaEn = Date.now()
+      suscriptores.forEach((avisar) => avisar())
+    })
+    .catch(() => {
+      // Sin conexión: se sigue con la ocupación simulada; el servidor valida al pagar.
+    })
+    .finally(() => {
+      carga = null
+    })
+  return carga
 }
 
-export function rangoFechas() {
-  const minima = sumarDias(hoy(), 1)
-  const maxima = sumarDias(hoy(), parametros.dias_anticipacion_maxima)
-  return { minima, maxima }
+// Tras pagar, cancelar o reprogramar, la próxima consulta vuelve a pedir los datos.
+export function invalidarOcupacion() {
+  cargadaEn = 0
 }
 
-export function estadoFecha(textoFecha) {
-  const fecha = deTexto(textoFecha)
-  const { minima, maxima } = rangoFechas()
-  if (fecha < minima) return { disponible: false, motivo: 'Fecha pasada' }
-  if (fecha > maxima) return { disponible: false, motivo: 'Fuera del rango de reservas' }
-  if (turnosDelDia(textoFecha).length === 0) return { disponible: false, motivo: 'Cerrado los lunes' }
-  if (hash(`cerrado-${textoFecha}`) < 0.06) return { disponible: false, motivo: 'Sin disponibilidad' }
-  return { disponible: true }
+// Pide la ocupación al montar y devuelve un número que cambia cuando llegan datos nuevos:
+// úsalo como dependencia de los useMemo que calculan disponibilidad.
+export function useOcupacion() {
+  const [version, setVersion] = useState(0)
+  useEffect(() => {
+    const avisar = () => setVersion((n) => n + 1)
+    suscriptores.add(avisar)
+    cargarOcupacion()
+    return () => suscriptores.delete(avisar)
+  }, [])
+  return version
 }
 
-function personasReservadas(bd, ambienteId, fecha, hora, excluirReservaId) {
-  return bd.reservas
-    .filter(
-      (r) =>
-        r.estado === 'confirmada' &&
-        r.id !== excluirReservaId &&
-        r.ambientes_id === ambienteId &&
-        r.fecha === fecha &&
-        r.hora === hora,
-    )
-    .reduce((total, r) => total + r.numero_comensales, 0)
-}
-
-// Ocupación simulada de otros clientes + reservas reales guardadas.
-function ocupacion(bd, ambiente, fecha, hora, excluirReservaId) {
-  const base = Math.floor(hash(`${fecha}-${hora}-${ambiente.id}`) * (ambiente.aforo_maximo + 4))
-  return Math.min(ambiente.aforo_maximo, base) + personasReservadas(bd, ambiente.id, fecha, hora, excluirReservaId)
-}
+export const { turnosDelDia, rangoFechas, estadoFecha } = base
 
 export function disponibilidadAmbientes(fecha, hora, personas, excluirReservaId) {
-  const bd = leer()
-  return ambientes.map((ambiente) => {
-    if (personas > ambiente.aforo_maximo) {
-      return { ambiente, disponible: false, motivo: `Este ambiente recibe hasta ${ambiente.aforo_maximo} personas.` }
-    }
-    const libres = ambiente.aforo_maximo - ocupacion(bd, ambiente, fecha, hora, excluirReservaId)
-    if (libres < personas) {
-      return {
-        ambiente,
-        disponible: false,
-        motivo: 'No disponible por número de personas y/o fecha y hora seleccionados anteriormente.',
-      }
-    }
-    return { ambiente, disponible: true }
-  })
+  return base.disponibilidadAmbientes(contexto(), fecha, hora, personas, excluirReservaId)
 }
 
-// Un horario está disponible si al menos un ambiente puede recibir al grupo.
 export function horariosDisponibles(fecha, personas, excluirReservaId) {
-  if (!estadoFecha(fecha).disponible) return []
-  const esHoyMasUno = fecha === aTexto(sumarDias(hoy(), 1))
-  return turnosDelDia(fecha).map((hora) => {
-    const algunAmbiente = disponibilidadAmbientes(fecha, hora, personas, excluirReservaId).some((a) => a.disponible)
-    const saturado = hash(`turno-${fecha}-${hora}`) < 0.18
-    return { hora, disponible: algunAmbiente && !saturado && !(esHoyMasUno && hora === '13:00') }
-  })
+  return base.horariosDisponibles(contexto(), fecha, personas, excluirReservaId)
 }
 
-// Horarios en los que un ambiente concreto puede recibir al grupo (para reprogramar una reserva).
 export function horariosParaAmbiente(fecha, personas, ambienteId, excluirReservaId) {
-  if (!estadoFecha(fecha).disponible) return []
-  return turnosDelDia(fecha).map((hora) => ({
-    hora,
-    disponible: disponibilidadAmbientes(fecha, hora, personas, excluirReservaId).some(
-      (a) => a.ambiente.id === ambienteId && a.disponible,
-    ),
-  }))
+  return base.horariosParaAmbiente(contexto(), fecha, personas, ambienteId, excluirReservaId)
 }

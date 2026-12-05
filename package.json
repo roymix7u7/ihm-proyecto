@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "bd:crear": "node scripts/bd.mjs crear",
+    "bd:reiniciar": "node scripts/bd.mjs reiniciar"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
@@ -16,6 +18,7 @@
     "jspdf": "^4.2.1",
     "lucide-react": "^1.49.0",
     "nodemailer": "^10.6.3",
+    "postgres": "^4.2.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router": "^7.18.4",

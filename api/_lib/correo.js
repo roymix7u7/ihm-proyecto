@@ -79,7 +79,7 @@ export function enviarCorreoVerificacion({ para, nombre, codigo, enlace }) {
             <span style="display:inline-block;font-size:36px;font-weight:bold;letter-spacing:10px;background:#f3efe8;border:1px solid #ebe6de;border-radius:8px;padding:14px 24px">${codigo}</span>
           </div>
           ${boton(enlace, 'Verificar mi correo')}
-          <p style="margin:0 0 8px;font-size:15px;color:#4a4a4a">El código vence en ${MINUTOS_VIGENCIA} minutos. El botón funciona si lo abres en el mismo navegador donde te registraste; si no, escribe el código a mano.</p>
+          <p style="margin:0 0 8px;font-size:15px;color:#4a4a4a">El código vence en ${MINUTOS_VIGENCIA} minutos. Puedes pulsar el botón o escribir el código en la página de verificación.</p>
           <p style="margin:0 0 24px;font-size:15px;color:#4a4a4a">Si no creaste una cuenta en Ceniza, ignora este mensaje.</p>`),
   })
 }

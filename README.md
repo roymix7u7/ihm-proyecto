@@ -39,13 +39,15 @@ npm run dev
 
 Luego entra a **http://localhost:5173** en tu navegador y listo 🎉
 
+> ⚠️ Las cuentas y reservas se guardan en una base de datos PostgreSQL. Para que el login y las reservas funcionen en tu computadora necesitas el archivo `.env.local` con la conexión (ver [Base de datos](#base-de-datos-postgresql-en-railway)). Pídeselo a Roy por privado: **nunca lo subas a GitHub**.
+
 Mientras la terminal siga abierta, cualquier cambio que hagas en el código se verá al instante en la página. Para apagarla, presiona `Ctrl + C` en la terminal.
 
 > 💡 Para ver cómo se ve en celular: presiona `F12` en el navegador y luego `Ctrl + Shift + M`.
 
 ## Probar la página (datos de demostración)
 
-Todo funciona sin base de datos: lo que hagas se guarda en tu navegador.
+Las cuentas, reservas, pagos y comprobantes se guardan en PostgreSQL (Railway), así que se ven igual desde cualquier navegador o celular.
 
 - **Cuenta para entrar:** `carlos.menalv@gmail.com` · contraseña `Ceniza2026` (o crea la tuya en "Crear cuenta").
 - **Pago aprobado:** usa la tarjeta `4111 1111 1111 1111`, cualquier fecha futura y cualquier CVV.
@@ -54,18 +56,33 @@ Todo funciona sin base de datos: lo que hagas se guarda en tu navegador.
 - **Registro:** puedes elegir DNI (8 dígitos), Carnet de extranjería (9 dígitos) o Pasaporte (6 a 12 letras o números).
 - **Accesibilidad:** el ícono de la persona en la barra de arriba abre el panel para agrandar o achicar la página (de 90 % a 200 %), igual que el zoom del navegador.
 - **Verificación de correo:** al crear una cuenta te llega un código de 6 dígitos al correo y tienes que escribirlo para activarla. En tu computadora (`npm run dev`), si no configuraste el correo, el código aparece en la terminal donde corre la página.
-- **Empezar de cero:** abre las herramientas del navegador (`F12`) → pestaña *Application* → *Local storage* → borra todo y recarga.
+- **Empezar de cero:** `npm run bd:reiniciar` borra **todas** las tablas y las vuelve a crear solo con la cuenta y la reserva de demostración (¡también en la página publicada, porque es la misma base!).
 
-## Correos de verificación (opcional en local)
+## Base de datos (PostgreSQL en Railway)
 
-Los correos se envían desde una cuenta de Gmail. Para que lleguen de verdad también en tu computadora, crea un archivo `.env.local` en la raíz del proyecto (no se sube a GitHub):
+Las tablas siguen el modelo de BD del equipo: `usuarios`, `reservas`, `pagos`, `comprobantes` y los catálogos `ambientes`, `metodos_pago`, `parametros` y `horarios_atencion`. El script está en [bd/esquema.sql](bd/esquema.sql).
+
+**Crear la base (solo una vez, lo hace Roy):**
+
+1. En [railway.com](https://railway.com) → *New Project* → *Deploy PostgreSQL*.
+2. Entra al servicio Postgres → pestaña *Variables* → copia **`DATABASE_PUBLIC_URL`** (empieza con `postgresql://` y termina en `.proxy.rlwy.net:XXXXX/railway`).
+3. Pégala en `.env.local` como `DATABASE_URL=...` y corre `npm run bd:crear` (crea las tablas y los datos iniciales; se puede correr varias veces sin borrar nada).
+4. En Vercel → *Settings → Environment Variables* agrega `DATABASE_URL` con esa misma URL y vuelve a desplegar.
+
+**Ver los datos:** en Railway, pestaña *Data* del servicio Postgres, o con cualquier cliente (DBeaver, pgAdmin, TablePlus) usando la misma URL.
+
+## Archivo `.env.local`
+
+Va en la raíz del proyecto y **no se sube a GitHub**. Las variables son las mismas que en Vercel (*Settings → Environment Variables*):
 
 ```bash
-SMTP_USER=cuenta@gmail.com
+DATABASE_URL=postgresql://...           # conexión a PostgreSQL (obligatoria)
+VERIFICACION_SECRETO=...                # texto largo al azar para firmar las sesiones (obligatoria)
+SMTP_USER=cuenta@gmail.com              # opcionales: sin ellas el código de verificación sale en la terminal
 SMTP_PASS=abcd efgh ijkl mnop   # contraseña de aplicación de Google, no la contraseña normal
 ```
 
-La contraseña de aplicación se crea en [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) (la cuenta necesita la verificación en dos pasos activada). En Vercel estas mismas variables, más `VERIFICACION_SECRETO`, están en *Settings → Environment Variables*.
+La contraseña de aplicación se crea en [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) (la cuenta necesita la verificación en dos pasos activada).
 
 ## Antes de ponerte a trabajar
 
@@ -110,8 +127,8 @@ src/
 │   │   └── componentes/  Calendario, horarios, stepper, temporizador…
 │   └── mi-reserva/     Ver, reprogramar y cancelar una reserva
 │
-├── datos/            El "backend" simulado (se guarda en el navegador)
-│   ├── usuarios.js · disponibilidad.js · pagos.js · reservas.js
+├── datos/            Llamadas al servidor (api/datos.js) y sesión del usuario
+│   ├── usuarios.js · disponibilidad.js · reservas.js · api.js · sesion.js
 │   └── catalogos/      Ambientes, platos, horarios y precios
 │
 ├── compartido/       Piezas que usan varias pantallas
@@ -121,6 +138,12 @@ src/
 │   └── accesibilidad/  Panel para cambiar el tamaño de la página
 │
 └── assets/           Imágenes e íconos exportados de Figma
+
+api/                  Servidor (funciones de Vercel)
+├── datos.js            Única puerta de entrada: login, registro, reservas, pagos…
+└── _lib/               Conexión a PostgreSQL, correos, sesiones, reglas de negocio
+bd/                   esquema.sql (tablas + datos iniciales) y reiniciar.sql
+scripts/bd.mjs        Lo que ejecutan npm run bd:crear y bd:reiniciar
 ```
 
 ---
@@ -141,4 +164,5 @@ Para que todo se vea igual y el panel de accesibilidad siga funcionando:
 - **"npm no se reconoce como comando"** → Falta instalar Node.js, o necesitas cerrar y volver a abrir la terminal después de instalarlo.
 - **Sale un error que menciona la versión de Node** → Tienes una versión antigua. Instala la última LTS desde [nodejs.org](https://nodejs.org).
 - **La página sale en blanco o con errores raros después de un `git pull`** → Corre `npm install` otra vez.
+- **"La base de datos no está configurada (falta DATABASE_URL)"** → Falta el archivo `.env.local` o le falta esa línea. Después de crearlo, apaga `npm run dev` y vuelve a encenderlo.
 - **Nada de lo anterior** → Escribe en el grupo y lo vemos juntos 🙌

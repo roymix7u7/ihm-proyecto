@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { estadoFecha, horariosParaAmbiente, rangoFechas } from '../../datos/disponibilidad.js'
+import { estadoFecha, horariosParaAmbiente, rangoFechas, useOcupacion } from '../../datos/disponibilidad.js'
 import { maximo } from '../../compartido/formularios/validaciones.js'
 import BotonesModal from '../../compartido/ui/BotonesModal.jsx'
 import Calendario from '../reserva/componentes/Calendario.jsx'
@@ -18,10 +18,12 @@ export default function ModalEditar({ reserva, abierto, onCerrar, onGuardar }) {
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState('')
   const { minima, maxima } = rangoFechas()
+  const ocupacion = useOcupacion()
 
   const horarios = useMemo(
     () => horariosParaAmbiente(fecha, reserva.numero_comensales, reserva.ambientes_id, reserva.id),
-    [fecha, reserva],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- ocupacion cambia cuando llegan las reservas reales
+    [fecha, reserva, ocupacion],
   )
   const horaValida = horarios.some((h) => h.hora === hora && h.disponible)
   const errorComentarios = maximo(MAX_COMENTARIOS)(comentarios)

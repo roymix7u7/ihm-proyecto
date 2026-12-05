@@ -7,7 +7,7 @@ import iconoDescargar from '../../../assets/icons/descargar.svg'
 import Stepper from '../componentes/Stepper.jsx'
 import Button from '../../../compartido/ui/Button.jsx'
 import Eyebrow from '../../../compartido/ui/Eyebrow.jsx'
-import useAuth from '../../cuenta/useAuth.js'
+import Cargando from '../../../compartido/ui/Cargando.jsx'
 import useReserva from '../useReserva.js'
 import { enviarConfirmacionReserva, obtenerReserva } from '../../../datos/reservas.js'
 import { descargarComprobante } from '../../mi-reserva/comprobante.js'
@@ -17,10 +17,10 @@ import Proximamente from '../../../compartido/layout/Proximamente.jsx'
 
 export default function Confirmacion() {
   const { codigo } = useParams()
-  const { usuario } = useAuth()
   const { reiniciar } = useReserva()
-  // Se lee en cada render para reflejar si el correo se envió (también tras reenviarlo).
-  const reserva = obtenerReserva(codigo, usuario.id)
+  // undefined = cargando · null = no existe · objeto = la reserva guardada en la base de datos.
+  const [reserva, setReserva] = useState()
+  const [errorCarga, setErrorCarga] = useState('')
   const [envio, setEnvio] = useState({ estado: 'inicial' })
 
   // La reserva ya quedó registrada: se descarta el borrador y se detiene el temporizador.
@@ -30,14 +30,31 @@ export default function Confirmacion() {
     reiniciar()
   }, [reiniciar])
 
-  if (!reserva) return <Proximamente titulo="No encontramos esta reserva" etiqueta="Reserva no encontrada" />
+  useEffect(() => {
+    let vigente = true
+    obtenerReserva(codigo)
+      .then((datos) => vigente && setReserva(datos))
+      .catch((error) => {
+        if (!vigente) return
+        setReserva(null)
+        if (!/No encontramos/.test(error.message)) setErrorCarga(error.message)
+      })
+    return () => {
+      vigente = false
+    }
+  }, [codigo])
+
+  if (reserva === undefined) return <Cargando texto="Cargando tu reserva…" />
+  if (!reserva) {
+    return <Proximamente titulo={errorCarga || 'No encontramos esta reserva'} etiqueta="Reserva no encontrada" />
+  }
 
   const enviado = Boolean(reserva.comprobante?.enviado_correo)
 
   async function reenviar() {
     setEnvio({ estado: 'enviando' })
     try {
-      await enviarConfirmacionReserva(reserva.codigo_reserva, usuario.id)
+      setReserva(await enviarConfirmacionReserva(reserva.codigo_reserva))
       setEnvio({ estado: 'listo' })
     } catch (error) {
       setEnvio({ estado: 'error', mensaje: error.message })

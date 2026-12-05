@@ -5,15 +5,20 @@ import Calendario from '../componentes/Calendario.jsx'
 import CheckoutLayout from '../CheckoutLayout.jsx'
 import GrillaHorarios from '../componentes/GrillaHorarios.jsx'
 import useReserva from '../useReserva.js'
-import { estadoFecha, horariosDisponibles, rangoFechas } from '../../../datos/disponibilidad.js'
+import { estadoFecha, horariosDisponibles, rangoFechas, useOcupacion } from '../../../datos/disponibilidad.js'
 
 export default function PasoFechaHora() {
   const { borrador, actualizar } = useReserva()
   const navigate = useNavigate()
   const { fecha, hora, personas } = borrador
   const { minima, maxima } = rangoFechas()
+  const ocupacion = useOcupacion()
 
-  const horarios = useMemo(() => (fecha ? horariosDisponibles(fecha, personas) : []), [fecha, personas])
+  const horarios = useMemo(
+    () => (fecha ? horariosDisponibles(fecha, personas) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- ocupacion cambia cuando llegan las reservas reales
+    [fecha, personas, ocupacion],
+  )
 
   function elegirFecha(nueva) {
     const sigueLibre = horariosDisponibles(nueva, personas).some((h) => h.hora === hora && h.disponible)
